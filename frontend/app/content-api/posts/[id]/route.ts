@@ -3,12 +3,12 @@ import { bufferGraphQL } from "@/lib/buffer-api";
 
 export async function GET(
   _request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const query = `
       query {
-        post(input: { id: "${params.id}" }) {
+        post(input: { id: "${(await params).id}" }) {
           id
           text
           status

@@ -5,7 +5,7 @@ import { clearCache } from "@/lib/api-cache";
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   if (!isAllowedOrigin(request)) {
     return NextResponse.json(
@@ -16,7 +16,7 @@ export async function POST(
   try {
     const query = `
       mutation {
-        deletePost(input: { id: "${params.id}" }) {
+        deletePost(input: { id: "${(await params).id}" }) {
           __typename
         }
       }

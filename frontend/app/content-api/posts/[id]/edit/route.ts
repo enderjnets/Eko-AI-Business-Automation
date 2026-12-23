@@ -5,7 +5,7 @@ import { clearCache } from "@/lib/api-cache";
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   if (!isAllowedOrigin(request)) {
     return NextResponse.json(
@@ -26,7 +26,7 @@ export async function POST(
 
     const query = `
       mutation {
-        editPost(input: { id: "${params.id}", text: """${text.replace(/"/g, '\\"')}""" }) {
+        editPost(input: { id: "${(await params).id}", text: """${text.replace(/"/g, '\\"')}""" }) {
           ... on PostActionSuccess {
             post {
               id
