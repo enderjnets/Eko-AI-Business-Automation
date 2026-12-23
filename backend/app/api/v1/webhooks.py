@@ -217,13 +217,12 @@ async def calcom_webhook(request: Request, db: AsyncSession = Depends(get_db)):
 <li>Agente IA 24/7 para atender llamadas y chats</li>
 <li>Agendamiento automático de citas</li>
 <li>Seguimiento automático de leads por email/SMS</li>
-<li>Setup inicial de $499 (waived este mes si te unes ahora)</li>
 </ul>
 <p><strong>Planes disponibles:</strong></p>
 <ul>
-<li><strong>Starter:</strong> $199/mes — 1 agente IA, horario comercial</li>
-<li><strong>Growth:</strong> $299/mes — 2 agentes, horario extendido</li>
-<li><strong>Enterprise:</strong> $399/mes — Agentes ilimitados, 24/7</li>
+<li><strong>Starter:</strong> $249/mes — 1 agente IA (voz + chat), 5 usuarios</li>
+<li><strong>Growth:</strong> $749/mes — 5 agentes IA (voz + chat + email), 10 usuarios</li>
+<li><strong>Enterprise:</strong> $1,999/mes — Agentes y usuarios ilimitados</li>
 </ul>
 <p>Si estás listo para empezar, responde a este email o agenda una llamada de onboarding aquí: <a href="https://cal.com/ender-ocando-lfxtkn/15min">https://cal.com/ender-ocando-lfxtkn/15min</a></p>
 <p>Saludos,<br>Eko AI Team</p>"""

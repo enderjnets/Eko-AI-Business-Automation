@@ -88,7 +88,8 @@ class Settings(BaseSettings):
     STRIPE_PRICE_ENTERPRISE: str = ""
 
     # Pricing v2 (Council 2026-05-24). Backwards-compat: if any *_MONTHLY/_ANNUAL is empty,
-    # the resolver in checkout.py falls back to the legacy STRIPE_PRICE_STARTER/GROWTH/ENTERPRISE above.
+    # checkout answers 503. It never falls back to the legacy STRIPE_PRICE_STARTER/GROWTH/ENTERPRISE
+    # above: those are the old $199/$299/$399 prices.
     STRIPE_PRICE_STARTER_MONTHLY: str = ""
     STRIPE_PRICE_STARTER_ANNUAL: str = ""
     STRIPE_PRICE_GROWTH_ACCOUNTING_MONTHLY: str = ""
@@ -97,6 +98,9 @@ class Settings(BaseSettings):
     STRIPE_PRICE_GROWTH_REALESTATE_ANNUAL: str = ""
     STRIPE_PRICE_GROWTH_LEGALHEALTH_MONTHLY: str = ""
     STRIPE_PRICE_GROWTH_LEGALHEALTH_ANNUAL: str = ""
+    # Growth costs the same in every vertical; used when a vertical has no price of its own
+    STRIPE_PRICE_GROWTH_MONTHLY: str = ""
+    STRIPE_PRICE_GROWTH_ANNUAL: str = ""
     STRIPE_PRICE_ENTERPRISE_MONTHLY: str = ""
     STRIPE_PRICE_ENTERPRISE_ANNUAL: str = ""
     # Add-ons (recurring monthly except where noted)

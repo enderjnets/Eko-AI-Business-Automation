@@ -26,13 +26,6 @@ logger = logging.getLogger(__name__)
 # Initialize Stripe
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
-# Legacy map kept for backwards-compat (callers that pass only `plan` without billing_cycle/vertical).
-STRIPE_PLAN_PRICE_MAP = {
-    "starter": settings.STRIPE_PRICE_STARTER,
-    "growth": settings.STRIPE_PRICE_GROWTH,
-    "enterprise": settings.STRIPE_PRICE_ENTERPRISE,
-}
-
 PLAN_NAMES = {
     "starter": "Eko AI Starter",
     "growth": "Eko AI Growth",
@@ -54,25 +47,15 @@ VALID_GROWTH_VERTICALS = ("accounting", "realestate", "legalhealth")
 def _resolve_price_id(plan: str, billing_cycle: str, vertical: str | None) -> tuple[str | None, str]:
     """Resolve a Stripe price ID for the given (plan, billing_cycle, vertical).
 
-    Returns (price_id, normalized_plan_key). Falls back to legacy STRIPE_PRICE_* if v2 env vars
-    are not configured. Returns (None, key) when no price is available so the caller can 503 cleanly.
+    Returns (price_id, normalized_plan_key), or (None, key) when that price is not configured so
+    the caller can 503. It must not guess: falling back to the pre-v2 prices charged $299 for a
+    $749 plan, and a monthly price for an annual one.
     """
-    key = plan
-    if plan == "growth" and vertical:
-        key = f"growth_{vertical}"
-
-    # v2 lookup (monthly/annual variant)
-    attr = f"STRIPE_PRICE_{key.upper()}_{billing_cycle.upper()}"
-    v2 = getattr(settings, attr, "") or ""
-    if v2:
-        return v2, key
-
-    # Fallback to legacy single-price map (no cycle/vertical distinction)
-    legacy_key = "growth" if plan == "growth" else plan
-    legacy = STRIPE_PLAN_PRICE_MAP.get(legacy_key, "") or ""
-    if legacy:
-        return legacy, legacy_key
-
+    key = f"growth_{vertical}" if plan == "growth" and vertical else plan
+    for candidate in (key, plan):
+        price_id = getattr(settings, f"STRIPE_PRICE_{candidate.upper()}_{billing_cycle.upper()}", "")
+        if price_id:
+            return price_id, key
     return None, key
 
 
@@ -108,7 +91,7 @@ async def create_checkout_session(
     """Create a Stripe Checkout Session for subscription.
 
     Pricing v2: setup fee removed (became an add-on). billing_cycle + vertical are optional;
-    when omitted, falls back to legacy single-price map for backwards-compat with old callers.
+    they default to monthly and to the plan's own price.
     """
     if not settings.STRIPE_SECRET_KEY:
         raise HTTPException(status_code=500, detail="Stripe not configured")
@@ -128,8 +111,7 @@ async def create_checkout_session(
             detail=(
                 f"Stripe price not configured for plan='{request.plan}' "
                 f"billing_cycle='{billing_cycle}' vertical='{vertical}'. "
-                f"Set STRIPE_PRICE_{plan_key.upper()}_{billing_cycle.upper()} or the legacy "
-                f"STRIPE_PRICE_{request.plan.upper()} env var."
+                f"Set STRIPE_PRICE_{plan_key.upper()}_{billing_cycle.upper()}."
             ),
         )
 

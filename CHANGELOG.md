@@ -5,6 +5,9 @@
 ## 2026-12-22 — Close API routes that needed no session
 
 `GET /checkout/billing/{lead_id}` gave any lead's business name, email and payments to anyone trying numbers; `POST /checkout/portal` opened the Stripe portal the same way. Both now require a session with access to that lead. `/metadata/*`, `/views` and `/data/*` also require one (the dashboard already sends it). The `content-api` routes that publish, edit or delete in Buffer only checked the Origin header, which any script can fake; they now ask the backend to validate the session (`lib/session-check.ts`). Removed `POST /checkout/seed-stripe` (public, unused). `tests/test_open_routes.py` fails if a new route is left open. Still open on purpose: `POST /checkout/session`, where clients pay.
+## 2026-12-22 — One set of prices: $249 / $749 / $1,999
+
+`/pricing` advertised the v2 prices while `/checkout`, Stripe, the post-demo email, the outreach prompt and the voice agent still used the old ones ($199/$299/$399, "from $297", $499 setup). All now say v2, with no setup fee. `_resolve_price_id` no longer falls back to the legacy prices: a missing v2 price answers 503 instead of charging the wrong amount. New `STRIPE_PRICE_GROWTH_MONTHLY/_ANNUAL`, used when a vertical has no price of its own. Not touched: `templates/proposals/spa_proposal.py` (one client's old proposal, not imported). Deploy note: create the Stripe prices and set `STRIPE_PRICE_STARTER_MONTHLY`, `STRIPE_PRICE_GROWTH_MONTHLY` and `STRIPE_PRICE_ENTERPRISE_MONTHLY` first; restart `celery-worker`; update the live VAPI assistant.
 
 ## 2026-12-22 — Next.js 15.5.31 and React 19 (security)
 

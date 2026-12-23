@@ -137,8 +137,8 @@ EMAIL_TEMPLATES = {
         "context": "Offer a free 15-minute personalized demo. Explain that in 15 minutes we'll show exactly how an AI agent would handle their specific type of business — their calls, appointments, FAQs. No commitment, no pressure. Keep under 125 words. Include direct Cal.com booking link if possible. Make it easy to say yes. Write the email in ENGLISH.",
     },
     "nurture_urgency": {
-        "subject": "Free setup this month for {business_name}",
-        "context": "Final nurturing email with a time-sensitive offer: waive the $499 setup fee if they book a demo and sign up this month. Be honest and direct — no fake urgency. Mention that spots are limited because each setup requires personalized training. Keep under 125 words. This is the last email in the sequence. CTA: strong push to book demo now. Write the email in ENGLISH.",
+        "subject": "One last note for {business_name}",
+        "context": "Final nurturing email: a friendly last note. Say that plans start at $249/month and invite them to book a free 15-minute demo. Be honest and direct: no discounts, no deadlines, no claims of limited spots. Keep under 125 words. This is the last email in the sequence. CTA: book a demo. Write the email in ENGLISH.",
     },
     "welcome_onboarding": {
         "subject": "Welcome to Eko AI — your business will never be the same",
@@ -224,7 +224,7 @@ Our services:
 - Lead capture and qualification
 - Automated appointment booking
 - Missed call recovery
-- Starting at $297/month
+- Starting at $249/month
 
 Return ONLY a JSON object with:
 - subject: string (compelling, not salesy)

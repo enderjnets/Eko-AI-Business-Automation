@@ -16,7 +16,6 @@ interface Plan {
   key: string;
   name: string;
   monthly: number;
-  setup: number;
   features: string[];
   icon: React.ReactNode;
   recommended?: boolean;
@@ -26,29 +25,28 @@ const PLANS: Plan[] = [
   {
     key: "starter",
     name: "Starter",
-    monthly: 199,
-    setup: 499,
+    monthly: 249,
     features: [
-      "1 Agente IA personalizado",
-      "Horario comercial (8am–6pm)",
-      "Respuestas en Español/Inglés",
-      "Agendamiento automático",
-      "Soporte por email",
+      "1 Agente IA (voz + chat)",
+      "5 usuarios incluidos",
+      "Bandeja omnicanal + 2 integraciones básicas",
+      "Reservas + secuencias de email",
+      "Panel básico de métricas",
+      "Soporte por email (≤ 48h)",
     ],
     icon: <Zap className="w-5 h-5" />,
   },
   {
     key: "growth",
     name: "Growth",
-    monthly: 299,
-    setup: 499,
+    monthly: 749,
     features: [
-      "2 Agentes IA personalizados",
-      "Horario extendido (7am–9pm)",
-      "Respuestas en Español/Inglés",
-      "Agendamiento + seguimiento automático",
-      "Soporte prioritario",
-      "Dashboard de analytics",
+      "5 agentes IA (voz + chat + email)",
+      "10 usuarios incluidos",
+      "Workflows multi-paso + Pipeline (Kanban)",
+      "Content Studio — publicaciones ilimitadas",
+      "Logo personalizado + extractor de marca",
+      "Soporte chat 8×5 (< 4h)",
     ],
     icon: <TrendingUp className="w-5 h-5" />,
     recommended: true,
@@ -56,16 +54,14 @@ const PLANS: Plan[] = [
   {
     key: "enterprise",
     name: "Enterprise",
-    monthly: 399,
-    setup: 499,
+    monthly: 1999,
     features: [
-      "Agentes IA ilimitados",
-      "24/7 — siempre disponible",
-      "Respuestas en Español/Inglés",
-      "Agendamiento + seguimiento + CRM",
-      "Soporte dedicado",
-      "API access + webhooks",
-      "Custom integrations",
+      "Agentes IA ilimitados (según tu hardware)",
+      "Usuarios ilimitados",
+      "Portal multi-tenant y multi-cuenta",
+      "White-label completo (tu dominio)",
+      "Audit log avanzado + integraciones a medida",
+      "Soporte 24/7 con gestor dedicado",
     ],
     icon: <Building2 className="w-5 h-5" />,
   },
@@ -118,7 +114,7 @@ function CheckoutPageInner() {
             <h1 className="text-xl font-bold text-gray-900">Finalizar suscripción</h1>
           </div>
           <p className="text-gray-500 text-sm mt-1">
-            Suscripción mensual con setup único. Cancela cuando quieras.
+            Suscripción mensual. Cancela cuando quieras.
           </p>
         </div>
       </div>
@@ -142,7 +138,6 @@ function CheckoutPageInner() {
         <div className="grid md:grid-cols-3 gap-6">
           {PLANS.map((plan) => {
             const isSelected = selectedPlan === plan.key;
-            const total = plan.monthly + plan.setup;
             return (
               <div
                 key={plan.key}
@@ -169,13 +164,10 @@ function CheckoutPageInner() {
                 <div className="mb-4">
                   <div className="flex items-baseline gap-1">
                     <span className="text-3xl font-bold text-gray-900">
-                      ${plan.monthly}
+                      ${plan.monthly.toLocaleString("en-US")}
                     </span>
                     <span className="text-gray-500">/mes</span>
                   </div>
-                  <p className="text-sm text-gray-500 mt-1">
-                    + ${plan.setup} setup único
-                  </p>
                 </div>
 
                 <ul className="space-y-2 mb-6">
@@ -189,7 +181,7 @@ function CheckoutPageInner() {
 
                 <div className="text-center">
                   <p className="text-xs text-gray-400 mb-2">
-                    Total hoy: <strong className="text-gray-700">${total}</strong>
+                    Total hoy: <strong className="text-gray-700">${plan.monthly.toLocaleString("en-US")}</strong>
                   </p>
                 </div>
               </div>
@@ -213,8 +205,7 @@ function CheckoutPageInner() {
               <>
                 <Shield className="w-5 h-5" />
                 Pagar con Stripe — $
-                {PLANS.find((p) => p.key === selectedPlan)!.monthly +
-                  PLANS.find((p) => p.key === selectedPlan)!.setup}
+                {PLANS.find((p) => p.key === selectedPlan)!.monthly.toLocaleString("en-US")}
               </>
             )}
           </button>
