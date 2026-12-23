@@ -23,6 +23,8 @@ const nextConfig = {
           has: [{ type: 'host', value: 'ekoaiautomation.com' }],
           destination: '/coming-soon',
         },
+        // Chatty's page is a self-contained document in public/chatty
+        { source: '/chatty', destination: '/chatty/index.html' },
         // app.ekoaiautomation.com → no rewrite. / serves app/page.tsx
         // (Dashboard if auth, otherwise AuthContext redirects to /login).
       ],

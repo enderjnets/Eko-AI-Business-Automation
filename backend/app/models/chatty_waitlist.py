@@ -1,0 +1,23 @@
+from datetime import datetime
+
+from sqlalchemy import DateTime, Integer, String, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db.base import Base
+
+
+class ChattyWaitlist(Base):
+    """People who asked to be told when Chatty is ready.
+
+    Deliberately not a Lead: leads get enrolled in nurture sequences and sent
+    the "AI analysis" email. These people were promised one email, about Chatty.
+    """
+
+    __tablename__ = "chatty_waitlist"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True)
+    language: Mapped[str] = mapped_column(String(2), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )

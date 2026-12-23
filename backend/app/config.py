@@ -116,6 +116,8 @@ class Settings(BaseSettings):
 
     # Notifications
     ENDER_NOTIFICATION_EMAIL: str = "ender@ekoaiautomation.com"
+    # Where Chatty waiting-list notices go; empty = ENDER_NOTIFICATION_EMAIL
+    CHATTY_NOTIFY_EMAIL: str = ""
 
     # Eko Rog Telegram Notifications
     TELEGRAM_BOT_TOKEN: str = ""

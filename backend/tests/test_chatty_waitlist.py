@@ -1,0 +1,128 @@
+"""Chatty's waiting list must stay apart from Eko's leads.
+
+The page promises one email. POST /leads/public would enroll the person in
+the nurture sequence and send the "AI analysis" email, so this list has its
+own table and endpoint.
+"""
+
+from unittest.mock import AsyncMock, patch
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from app.api.v1 import chatty
+from app.db.base import get_db
+
+
+class FakeSession:
+    """Stands in for ON CONFLICT DO NOTHING ... RETURNING id."""
+
+    def __init__(self):
+        self.saved = {}
+
+    async def execute(self, statement):
+        values = statement.compile().params
+        is_new = values["email"] not in self.saved
+        if is_new:
+            self.saved[values["email"]] = values["language"]
+
+        class Result:
+            def scalar_one_or_none(self):
+                return 1 if is_new else None
+
+        return Result()
+
+    async def commit(self):
+        pass
+
+
+class FakeRedis:
+    def __init__(self):
+        self.counts = {}
+
+    def incr(self, key):
+        self.counts[key] = self.counts.get(key, 0) + 1
+        return self.counts[key]
+
+    def expire(self, key, seconds):
+        pass
+
+
+@pytest.fixture
+def page():
+    session, redis = FakeSession(), FakeRedis()
+    app = FastAPI()
+    app.include_router(chatty.router, prefix="/api/v1/chatty")
+    app.dependency_overrides[get_db] = lambda: session
+    with patch.object(chatty, "_redis_client", return_value=redis), patch.object(
+        chatty.EmailOutreach, "send", new_callable=AsyncMock
+    ) as send:
+        client = TestClient(app)
+
+        def join(email="ana@example.com", ip="1.1.1.1", **extra):
+            return client.post(
+                "/api/v1/chatty/waitlist",
+                json={"email": email, **extra},
+                headers={"cf-connecting-ip": ip},
+            )
+
+        yield join, session, send
+
+
+def test_saves_and_tells_only_the_owner(page):
+    join, session, send = page
+    assert join("Ana@Example.com", language="es").json() == {"status": "ok"}
+    assert session.saved == {"ana@example.com": "es"}
+    send.assert_awaited_once()
+    assert send.await_args.kwargs["to_email"] != "ana@example.com"
+    assert send.await_args.kwargs.get("lead_id") is None
+
+
+def test_repeat_gets_same_answer_and_no_second_notice(page):
+    join, session, send = page
+    assert join().json() == join("ANA@example.com").json()
+    assert len(session.saved) == 1
+    assert send.await_count == 1
+
+
+def test_rejects_bad_email(page):
+    join, session, _ = page
+    assert join("not-an-email").status_code == 422
+    assert session.saved == {}
+
+
+def test_bot_field_saves_nothing(page):
+    join, session, send = page
+    assert join(website="http://spam").status_code == 200
+    assert session.saved == {}
+    send.assert_not_awaited()
+
+
+def test_limits_each_address_separately(page):
+    join, _, _ = page
+    codes = [join(f"p{i}@example.com").status_code for i in range(6)]
+    assert codes == [200] * 5 + [429]
+    assert join("other@example.com", ip="2.2.2.2").status_code == 200
+
+
+def test_notices_stop_at_daily_limit_but_signups_are_kept(page):
+    join, session, send = page
+    for i in range(25):
+        join(f"p{i}@example.com", ip=f"3.3.3.{i}")
+    assert len(session.saved) == 25
+    assert send.await_count == chatty.NOTICES_PER_DAY
+
+
+def test_failed_notice_keeps_signup(page):
+    join, session, send = page
+    send.side_effect = RuntimeError("quota")
+    assert join().status_code == 200
+    assert "ana@example.com" in session.saved
+
+
+def test_works_without_redis(page):
+    join, session, _ = page
+    with patch.object(chatty, "_redis_client", return_value=None):
+        assert join().status_code == 200
+    assert len(session.saved) == 1

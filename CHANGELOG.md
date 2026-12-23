@@ -2,6 +2,10 @@
 
 `retry_failed_welcome_emails` (hourly) re-dispatches `enrich_and_welcome_lead`, which sends the "AI automation analysis" email, to any recent ENRICHED/SCORED/CONTACTED lead with an email and no outbound. It had no source filter, so discovered leads were cold-emailed automatically once enrichment found an address. On 2026-10-02 22:11 UTC one Google Maps dentist lead got that email — to `email@address.com`, a placeholder scraped from its website, so it never reached the clinic. The query now requires `source = LANDING_PAGE`, the only leads that asked for that email (the other dispatcher is `create_public_lead`). Discovered leads are contacted only by an explicit decision. Deploy note: restart `celery-worker`.
 
+## 2026-12-22 — Chatty page with its own waiting list
+
+`/chatty` is a self-contained page (`frontend/public/chatty`, ES/EN). Its form posts to `POST /api/v1/chatty/waitlist`, which saves to `chatty_waitlist` and never creates a lead: `POST /leads/public` would enroll the person in the nurture sequence, and the page promises a single email. Limits: 5 signups per hour per visitor and 20 owner notices per day, because Resend's daily quota is shared with client email. Notices go to `CHATTY_NOTIFY_EMAIL` (`.env`), or to `ENDER_NOTIFICATION_EMAIL` if empty; the latter is on `ekoaiautomation.com`, which has no MX record. Deploy note: recreate `backend` to load the variable, rebuild `frontend`.
+
 ## 2026-10-02 — Batch enrichment: one ResearchAgent per lead
 
 `ResearchAgent.enrich()` closes its HTTP clients when it finishes, so an agent is single-use. Both batch paths (`enrich_pending_leads` in Celery and `_enrich_leads_batch` behind the dashboard's bulk enrich) built one agent and reused it, so every lead after the first failed its website fetch (`Cannot send a request, as the client has been closed`) and was scored by the LLM with no website data and no email. Seen on the 45-dentist pilot; that run was stopped before it committed anything. Each lead now gets its own agent. Deploy note: restart `celery-worker` (it does not auto-reload).
