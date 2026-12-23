@@ -1,5 +1,6 @@
 "use client";
 
+import { authHeaders } from "@/lib/auth-headers";
 import { useState, useMemo } from "react";
 import {
   format,
@@ -113,6 +114,7 @@ export default function PostCalendar() {
     try {
       const res = await fetch(`/content-api/posts/${id}/delete`, {
         method: "POST",
+        headers: authHeaders(),
       });
       const r = await res.json();
       if (r.error) throw new Error(r.error);

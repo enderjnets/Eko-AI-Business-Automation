@@ -1,5 +1,6 @@
 "use client";
 
+import { authHeaders } from "@/lib/auth-headers";
 import { useCallback, useMemo, useState } from "react";
 import {
   Loader2,
@@ -115,6 +116,7 @@ export default function PostsList() {
     try {
       const res = await fetch(`/content-api/posts/${id}/delete`, {
         method: "POST",
+        headers: authHeaders(),
       });
       const r = await res.json();
       if (r.error) throw new Error(r.error);
@@ -135,7 +137,7 @@ export default function PostsList() {
     try {
       const res = await fetch("/content-api/posts/bulk-delete", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ ids }),
       });
       const r = await res.json();
@@ -178,7 +180,7 @@ export default function PostsList() {
     try {
       const res = await fetch(`/content-api/posts/${id}/edit`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ text: newText }),
       });
       const r = await res.json();

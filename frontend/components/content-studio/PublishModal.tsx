@@ -1,5 +1,6 @@
 "use client";
 
+import { authHeaders } from "@/lib/auth-headers";
 import { useEffect, useMemo, useState } from "react";
 import {
   X,
@@ -143,7 +144,7 @@ export default function PublishModal({
     try {
       const r = await fetch("/content-api/publish", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({
           videoUrl: video.url,
           thumbnailUrl: video.thumbnailUrl || undefined,

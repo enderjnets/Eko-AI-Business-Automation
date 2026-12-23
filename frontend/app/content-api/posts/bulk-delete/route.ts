@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAllowedOrigin } from "@/lib/origin-check";
+import { isSignedIn } from "@/lib/session-check";
 import { getBufferKey } from "@/lib/buffer-key";
 import { clearCache } from "@/lib/api-cache";
 
@@ -59,6 +60,9 @@ export async function POST(req: NextRequest) {
       { error: "cross-origin request blocked" },
       { status: 403 }
     );
+  }
+  if (!(await isSignedIn(req))) {
+    return NextResponse.json({ error: "Inicia sesión otra vez" }, { status: 401 });
   }
 
   let payload: { ids?: unknown };

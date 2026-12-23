@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import axios from "axios";
+import { api } from "@/lib/api";
 import { useT } from "@/contexts/I18nProvider";
 import {
   Loader2,
@@ -78,8 +78,8 @@ function BillingPageInner() {
 
   async function loadBilling() {
     try {
-      const res = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL || ""}/api/v1/checkout/billing/${leadId}`
+      const res = await api.get(
+        `/checkout/billing/${leadId}`
       );
       setData(res.data);
     } catch (e: any) {
@@ -93,8 +93,8 @@ function BillingPageInner() {
     if (!leadId) return;
     setPortalLoading(true);
     try {
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL || ""}/api/v1/checkout/portal`,
+      const res = await api.post(
+        `/checkout/portal`,
         {
           lead_id: parseInt(leadId),
           return_url: `${typeof window !== "undefined" ? window.location.origin : ""}/billing?lead_id=${leadId}`,

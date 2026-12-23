@@ -2,6 +2,10 @@
 
 `retry_failed_welcome_emails` (hourly) re-dispatches `enrich_and_welcome_lead`, which sends the "AI automation analysis" email, to any recent ENRICHED/SCORED/CONTACTED lead with an email and no outbound. It had no source filter, so discovered leads were cold-emailed automatically once enrichment found an address. On 2026-10-02 22:11 UTC one Google Maps dentist lead got that email — to `email@address.com`, a placeholder scraped from its website, so it never reached the clinic. The query now requires `source = LANDING_PAGE`, the only leads that asked for that email (the other dispatcher is `create_public_lead`). Discovered leads are contacted only by an explicit decision. Deploy note: restart `celery-worker`.
 
+## 2026-12-22 — Close API routes that needed no session
+
+`GET /checkout/billing/{lead_id}` gave any lead's business name, email and payments to anyone trying numbers; `POST /checkout/portal` opened the Stripe portal the same way. Both now require a session with access to that lead. `/metadata/*`, `/views` and `/data/*` also require one (the dashboard already sends it). The `content-api` routes that publish, edit or delete in Buffer only checked the Origin header, which any script can fake; they now ask the backend to validate the session (`lib/session-check.ts`). Removed `POST /checkout/seed-stripe` (public, unused). `tests/test_open_routes.py` fails if a new route is left open. Still open on purpose: `POST /checkout/session`, where clients pay.
+
 ## 2026-12-22 — Next.js 15.5.31 and React 19 (security)
 
 Next.js 14.2.3 had known critical flaws, and 14.2.35 (last of that line) leaves several open, so the frontend moves to 15.5.31, with React 19 and lucide-react 0.500. Code change: three `content-api/posts/[id]` routes await `params`. The 30 pages render the same text as before with no new console errors (checked without backend data). Still reported by `npm audit`: the PostCSS copy bundled inside Next, used only at build time. New `frontend/.dockerignore`: the server's `frontend/node_modules` (from May) was copied over the packages `npm ci` had just installed, so the first build still ran 14.2.3. Deploy note: rebuild `frontend`.

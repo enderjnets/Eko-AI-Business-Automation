@@ -1,7 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse
@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse
 from app.services.tenant_context import resolve_tenant, set_workspace_id
 
 from app.config import get_settings
+from app.core.security import get_current_user
 # Sentry observability (optional — only loads if SENTRY_DSN is set)
 try:
     import sentry_sdk
@@ -129,10 +130,11 @@ app.include_router(webhooks_stripe.router, prefix="/api/v1/webhooks", tags=["web
 app.include_router(workspaces.router, prefix="/api/v1/workspaces", tags=["workspaces"])
 
 # Metadata engine routes
-app.include_router(metadata_objects.router, prefix="/api/v1/metadata/objects", tags=["metadata-objects"])
-app.include_router(metadata_fields.router, prefix="/api/v1/metadata/fields", tags=["metadata-fields"])
-app.include_router(views.router, prefix="/api/v1/views", tags=["views"])
-app.include_router(dynamic_data.router, prefix="/api/v1/data", tags=["dynamic-data"])
+_signed_in = [Depends(get_current_user)]
+app.include_router(metadata_objects.router, prefix="/api/v1/metadata/objects", tags=["metadata-objects"], dependencies=_signed_in)
+app.include_router(metadata_fields.router, prefix="/api/v1/metadata/fields", tags=["metadata-fields"], dependencies=_signed_in)
+app.include_router(views.router, prefix="/api/v1/views", tags=["views"], dependencies=_signed_in)
+app.include_router(dynamic_data.router, prefix="/api/v1/data", tags=["dynamic-data"], dependencies=_signed_in)
 app.include_router(landing_pages.router, prefix="/api/v1/landing-pages", tags=["landing-pages"])
 app.include_router(chatty.router, prefix="/api/v1/chatty", tags=["chatty"])
 

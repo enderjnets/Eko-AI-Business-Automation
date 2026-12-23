@@ -26,6 +26,7 @@
  */
 import { NextRequest, NextResponse } from "next/server";
 import { isAllowedOrigin } from "@/lib/origin-check";
+import { isSignedIn } from "@/lib/session-check";
 import { getBufferKey } from "@/lib/buffer-key";
 
 interface PublishChannel {
@@ -189,6 +190,9 @@ export async function POST(request: NextRequest) {
       { error: "cross-origin request blocked" },
       { status: 403 }
     );
+  }
+  if (!(await isSignedIn(request))) {
+    return NextResponse.json({ error: "Inicia sesión otra vez" }, { status: 401 });
   }
   try {
     const body = (await request.json()) as PublishBody;
