@@ -4,7 +4,7 @@
 
 ## 2026-12-22 — Next.js 15.5.31 and React 19 (security)
 
-Next.js 14.2.3 had known critical flaws, and 14.2.35 (last of that line) leaves several open, so the frontend moves to 15.5.31, with React 19 and lucide-react 0.500. Code change: three `content-api/posts/[id]` routes await `params`. The 30 pages render the same text as before with no new console errors (checked without backend data). Still reported by `npm audit`: the PostCSS copy bundled inside Next, used only at build time. Deploy note: rebuild `frontend`.
+Next.js 14.2.3 had known critical flaws, and 14.2.35 (last of that line) leaves several open, so the frontend moves to 15.5.31, with React 19 and lucide-react 0.500. Code change: three `content-api/posts/[id]` routes await `params`. The 30 pages render the same text as before with no new console errors (checked without backend data). Still reported by `npm audit`: the PostCSS copy bundled inside Next, used only at build time. New `frontend/.dockerignore`: the server's `frontend/node_modules` (from May) was copied over the packages `npm ci` had just installed, so the first build still ran 14.2.3. Deploy note: rebuild `frontend`.
 
 ## 2026-12-22 — Chatty page with its own waiting list
 
