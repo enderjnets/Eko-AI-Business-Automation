@@ -10,7 +10,8 @@ class ChattyWaitlist(Base):
     """People who asked to be told when Chatty is ready.
 
     Deliberately not a Lead: leads get enrolled in nurture sequences and sent
-    the "AI analysis" email. These people were promised one email, about Chatty.
+    the "AI analysis" email. These people were promised one email, about Chatty,
+    plus the newsletter only if newsletter_at is set.
     """
 
     __tablename__ = "chatty_waitlist"
@@ -20,6 +21,8 @@ class ChattyWaitlist(Base):
     language: Mapped[str] = mapped_column(String(2), nullable=False)
     # Whether the on-device AI fits their phone decides what we can sell them.
     phone: Mapped[str | None] = mapped_column(String(60))
+    # When they ticked the newsletter box. NULL: they never asked for it.
+    newsletter_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

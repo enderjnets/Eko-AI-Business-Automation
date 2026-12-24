@@ -8,6 +8,7 @@ from typing import Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field
+from sqlalchemy import func, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -28,6 +29,7 @@ class WaitlistSignup(BaseModel):
     email: EmailStr
     language: Literal["es", "en"] = "en"
     phone: str = Field(default="", max_length=60)
+    newsletter: bool = False
     website: str = ""  # hidden field; only bots fill it in
 
 
@@ -55,7 +57,7 @@ def _under_limit(key: str, limit: int, seconds: int) -> bool:
         return True
 
 
-async def _notify_owner(email: str, language: str, phone: str) -> None:
+async def _notify_owner(email: str, language: str, phone: str, newsletter: bool) -> None:
     if not await asyncio.to_thread(_under_limit, "chatty:notices", NOTICES_PER_DAY, 86400):
         logger.warning("Chatty waitlist: daily notice limit reached; signup saved without notice")
         return
@@ -68,6 +70,7 @@ async def _notify_owner(email: str, language: str, phone: str) -> None:
                 f"<p><strong>{escape(email)}</strong> quiere saber cuándo está lista Chatty.</p>"
                 f"<p>Idioma: {'español' if language == 'es' else 'inglés'}.</p>"
                 f"<p>Modelo de teléfono: {escape(phone) or 'no lo dijo'}.</p>"
+                f"<p>Newsletter: {'sí' if newsletter else 'no'}.</p>"
             ),
             ai_generated=False,
         )
@@ -93,12 +96,26 @@ async def join_waitlist(
     email = signup.email.lower()
     result = await db.execute(
         insert(ChattyWaitlist)
-        .values(email=email, language=signup.language, phone=signup.phone.strip() or None)
+        .values(
+            email=email,
+            language=signup.language,
+            phone=signup.phone.strip() or None,
+            newsletter_at=func.now() if signup.newsletter else None,
+        )
         .on_conflict_do_nothing(index_elements=["email"])
         .returning(ChattyWaitlist.id)
     )
     is_new = result.scalar_one_or_none() is not None
+    if signup.newsletter and not is_new:
+        # Already on the list and now wants the newsletter. An empty box never unsubscribes.
+        await db.execute(
+            update(ChattyWaitlist)
+            .where(ChattyWaitlist.email == email, ChattyWaitlist.newsletter_at.is_(None))
+            .values(newsletter_at=func.now())
+        )
     await db.commit()
     if is_new:
-        background.add_task(_notify_owner, email, signup.language, signup.phone.strip())
+        background.add_task(
+            _notify_owner, email, signup.language, signup.phone.strip(), signup.newsletter
+        )
     return {"status": "ok"}

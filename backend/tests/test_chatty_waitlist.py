@@ -10,6 +10,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy.dialects import postgresql
 
 from app.api.v1 import chatty
 from app.db.base import get_db
@@ -21,13 +22,20 @@ class FakeSession:
     def __init__(self):
         self.saved = {}
         self.phones = {}
+        self.newsletter = set()
 
     async def execute(self, statement):
-        values = statement.compile().params
+        if statement.is_update:
+            self.newsletter.add(statement.compile().params["email_1"])
+            return None
+        compiled = statement.compile(dialect=postgresql.dialect())
+        values = compiled.params
         is_new = values["email"] not in self.saved
         if is_new:
             self.saved[values["email"]] = values["language"]
             self.phones[values["email"]] = values["phone"]
+            if "now()" in str(compiled):
+                self.newsletter.add(values["email"])
 
         class Result:
             def scalar_one_or_none(self):
@@ -138,3 +146,23 @@ def test_phone_is_optional_and_escaped_in_the_notice(page):
     assert join("luis@example.com").status_code == 200
     assert session.phones["luis@example.com"] is None
     assert join("eva@example.com", phone="x" * 61).status_code == 422
+
+
+def test_newsletter_only_if_asked(page):
+    join, session, send = page
+    assert join().status_code == 200
+    assert session.newsletter == set()
+    assert "Newsletter: no" in send.await_args.kwargs["body"]
+    assert join("eva@example.com", newsletter=True).status_code == 200
+    assert session.newsletter == {"eva@example.com"}
+    assert "Newsletter: sí" in send.await_args.kwargs["body"]
+
+
+def test_can_add_the_newsletter_later_and_an_empty_box_keeps_it(page):
+    join, session, send = page
+    join()
+    assert join(newsletter=True).json() == {"status": "ok"}
+    assert session.newsletter == {"ana@example.com"}
+    join()
+    assert session.newsletter == {"ana@example.com"}
+    assert send.await_count == 1
