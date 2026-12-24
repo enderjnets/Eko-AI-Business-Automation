@@ -20,12 +20,14 @@ class FakeSession:
 
     def __init__(self):
         self.saved = {}
+        self.phones = {}
 
     async def execute(self, statement):
         values = statement.compile().params
         is_new = values["email"] not in self.saved
         if is_new:
             self.saved[values["email"]] = values["language"]
+            self.phones[values["email"]] = values["phone"]
 
         class Result:
             def scalar_one_or_none(self):
@@ -126,3 +128,13 @@ def test_works_without_redis(page):
     with patch.object(chatty, "_redis_client", return_value=None):
         assert join().status_code == 200
     assert len(session.saved) == 1
+
+
+def test_phone_is_optional_and_escaped_in_the_notice(page):
+    join, session, send = page
+    assert join(phone=" Galaxy <b>S24</b> ").status_code == 200
+    assert session.phones["ana@example.com"] == "Galaxy <b>S24</b>"
+    assert "&lt;b&gt;S24" in send.await_args.kwargs["body"]
+    assert join("luis@example.com").status_code == 200
+    assert session.phones["luis@example.com"] is None
+    assert join("eva@example.com", phone="x" * 61).status_code == 422

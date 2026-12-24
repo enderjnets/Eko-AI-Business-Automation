@@ -18,6 +18,8 @@ class ChattyWaitlist(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True)
     language: Mapped[str] = mapped_column(String(2), nullable=False)
+    # Whether the on-device AI fits their phone decides what we can sell them.
+    phone: Mapped[str | None] = mapped_column(String(60))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
