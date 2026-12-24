@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Chatty: tu Mac contesta tus mensajes</title>
-<meta name="description" content="Chatty lleva los mensajes de tu Android a una app de Mac, escribe la respuesta como tú y espera un momento por si quieres pararla. Apúntate a la lista.">
+<html lang="es"><head><meta charset="utf-8"><title>Chatty: respuestas en tu reloj, tu teléfono y tu Mac</title>
+<meta name="description" content="Chatty prepara la respuesta a tus mensajes de Android, escrita como tú, y te la enseña en el reloj, el teléfono o el Mac. Tú decides si sale. Apúntate a la lista.">
 <link rel="canonical" href="https://ekoaiautomation.com/chatty">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ekoaiautomation.com/chatty">
-<meta property="og:title" content="Tu Mac contesta tus mensajes. Tú decides si salen.">
-<meta property="og:description" content="Mensajes de Android en una app de Mac, con respuestas que puedes parar. En pruebas: apúntate a la lista.">
+<meta property="og:title" content="Te escriben y la respuesta ya está lista.">
+<meta property="og:description" content="En tu reloj, tu teléfono y tu Mac, escrita como tú. En pruebas: apúntate a la lista.">
 <meta property="og:image" content="https://ekoaiautomation.com/chatty/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 0h24a20 20 0 0 1 20 20v24a20 20 0 0 1-20 20H6a6 6 0 0 1-6-6V20A20 20 0 0 1 20 0z' fill='%2317181b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Figtree,Arial,sans-serif' font-weight='900' font-size='32' fill='%23ffb800'%3Ech%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,10 +20,10 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 /* portada */
-#top{background:var(--g,#ffb800);color:var(--gi,#17181b);padding-top:0}
+#top{background:var(--a);padding-top:0}#mac-app{background:var(--g,#ffb800);color:var(--gi,#17181b)}
 nav{display:flex;align-items:center;gap:20px;height:84px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;margin-right:auto;text-decoration:none}
-.logo b{width:40px;height:40px;display:grid;place-items:center;background:var(--gi,#17181b);color:var(--g,#ffb800);border-radius:13px 13px 4px 13px;font-size:18px;letter-spacing:-.04em}
+.logo b{width:40px;height:40px;display:grid;place-items:center;background:var(--k);color:var(--a);border-radius:13px 13px 4px 13px;font-size:18px;letter-spacing:-.04em}
 nav a:not(.logo){font-weight:700;font-size:16px;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
 #lang{border:2px solid;background:none;border-radius:22px;height:44px;padding:0 16px;font-weight:700}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(12px,3vw,40px)}
@@ -52,12 +52,47 @@ input::placeholder{color:#6a6c75}
 .btns .x{background:var(--me2);color:var(--me2i)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}.pick button{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border-radius:22px;background:none;border:2px solid transparent;font-weight:700}
 .pick button[aria-pressed=true]{border-color:currentColor}.pick i{width:22px;height:22px;border-radius:7px 7px 2px 7px;box-shadow:0 0 0 1.5px currentColor}
-/* recorrido */
-#how{background:var(--k);color:#fff}
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);gap:28px}
-.path>div{border-top:6px solid var(--a);padding-top:20px;position:relative}.path>div:nth-child(3){border-top:6px dashed var(--a)}
-.path p{color:#c9cbd1;margin-top:8px}.path .big{font-size:clamp(34px,3.6vw,48px);font-weight:900;line-height:1;margin-bottom:14px;color:var(--a);height:52px;display:flex;align-items:center}
-.big svg{width:52px;height:52px}
+/* reloj y teléfono */
+.stage{display:flex;align-items:center;justify-content:center;gap:0;padding:8px 0 12px}
+.watch{container-type:inline-size;position:relative;flex:none;width:min(100%,340px);aspect-ratio:1;color:#f4f4f5;isolation:isolate}
+.watch::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;background:#000;box-shadow:0 0 0 9px #2b2d33,0 0 0 11px #8b8e97,0 0 0 21px #1c1d21,0 30px 46px -8px rgba(0,0,0,.55)}
+.watch::before{content:"";position:absolute;z-index:-1;left:21%;right:21%;top:-24%;bottom:-24%;background:#24262c;border-radius:16% / 10%}
+.stage .watch{margin:70px 24px 70px 10px;z-index:1;width:276px}
+.watch>*{position:absolute}
+.w-n{left:20%;right:20%;top:7.5%;text-align:center;font-size:7cqw;line-height:1.2;font-weight:700;color:#ffc933;white-space:nowrap}
+.w-c{left:10.5%;right:10.5%;top:18%;height:46%;display:flex;flex-direction:column;justify-content:center;gap:2.2cqw}
+.w-c.long{height:66%}
+.wb{align-self:flex-start;background:#26282d;border-radius:6cqw;padding:2cqw 4.4cqw 2.6cqw;font-size:7.4cqw;line-height:1.18;font-weight:700;max-width:96%}
+.wb.me{align-self:flex-end;background:#ffb800;color:#17181b}.w-c small{align-self:center;font-size:6.3cqw;color:#b4b6bd;font-weight:600}
+.wbtn{border:0;top:66.3%;height:18.4%;width:18.4%;border-radius:9.2cqw;background:#26282d;color:#f4f4f5;display:grid;place-items:center;padding:0;font-weight:700;font-size:7.1cqw}
+.wbtn svg{width:44%}.wbtn.go2{left:32.5%;width:35%;background:#ffb800;color:#17181b}
+.opt{align-self:stretch;text-align:center;background:#26282d;border-radius:9cqw;padding:3.6cqw 3cqw;font-size:7cqw;line-height:1.2;font-weight:700}.opt.on{background:#ffb800;color:#17181b}
+.w-mid{inset:0;display:grid;place-content:center;justify-items:center;text-align:center}.w-mid b{font-size:8.6cqw;line-height:1.2}.w-mid span{color:#b4b6bd;font-size:6.2cqw}
+.w-mid i{width:27cqw;height:27cqw;border-radius:50%;background:#ffb800;color:#17181b;display:grid;place-items:center;margin-bottom:4cqw}.w-mid i svg{width:52%}.w-mid .num{font-size:33cqw;line-height:1;font-weight:900;color:#ffb800;letter-spacing:-.03em}
+.w-mid button{border:0;background:#26282d;color:#f4f4f5;font-weight:700;font-size:6cqw;border-radius:8cqw;padding:0 6cqw;height:max(44px,15cqw);margin-top:3cqw}
+.phone{flex:none;width:282px;height:570px;background:#111214;color:#f4f4f5;border-radius:44px;box-shadow:0 0 0 3px #17181b,0 0 0 9px #3a3c43,0 0 0 11px #17181b,0 34px 50px -10px rgba(0,0,0,.5);display:flex;flex-direction:column;padding:54px 16px 18px;position:relative;font-size:16px;line-height:1.35}
+.phone::before,.fold::before{content:"";position:absolute;top:16px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #26282d}
+.phone .time{position:absolute;top:13px;left:26px;font-size:14px;font-weight:700}
+.phone h4,.fold h4{margin:0;font-size:22px;font-weight:900}.phone .who{display:flex;gap:11px;align-items:center;margin:22px 0 14px}
+.pav{flex:none;width:44px;height:44px;border-radius:15px 15px 5px 15px;background:#ffb800;color:#17181b;font-weight:800;display:grid;place-items:center}
+.who div span{display:block;font-size:14px;color:#b4b6bd}
+.pb{align-self:flex-start;background:#26282d;border-radius:20px 20px 20px 5px;padding:10px 15px;max-width:92%;font-weight:500}.pb.me{align-self:flex-end;margin-top:8px;background:#ffb800;color:#17181b;border-radius:20px 20px 5px 20px;font-weight:700}
+.wait{color:#b4b6bd;margin:14px 0 0}.pbtns{margin-top:auto;display:grid;gap:8px}.pbtns button{border:0;height:52px;border-radius:18px 18px 5px 18px;background:#26282d;font-weight:800;color:#f4f4f5}.pbtns .x{background:#ffb800;color:#17181b}.fake{height:48px;display:grid;place-items:center;border-radius:16px 16px 5px 16px;background:#26282d;font-weight:800}
+.demo-note{text-align:center;margin-top:22px;font-size:15px;font-weight:600}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:clamp(44px,5vw,72px)}.faces>div{display:grid;justify-items:center;align-content:start}
+.faces .watch{width:min(82%,300px);margin:24px 0 52px}.faces .watch::before{display:none}.faces h3{justify-self:start;font-size:22px}.faces p{justify-self:start;color:#c9cbd1;margin-top:6px}
+#watch{background:var(--k);color:#fff}#watch .top{max-width:44em}#watch .top p{color:#c9cbd1;margin-top:18px;font-size:18px}
+#phone{background:var(--soft)}
+.fold{position:relative;background:#111214;color:#f4f4f5;border-radius:30px;box-shadow:0 0 0 3px #17181b,0 0 0 8px #3a3c43,0 0 0 10px #17181b,0 34px 50px -14px rgba(0,0,0,.45);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:500px;margin:10px;font-size:15px;line-height:1.35;overflow:hidden}
+.fold::before{left:74%}.fold>div{padding:44px 16px 18px;display:flex;flex-direction:column}.fold>div+div{border-left:1px solid #2e3036;background:#17181b}
+.fr{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px 16px 5px 16px}.fr.on{background:#2a2c32}.fr div span{display:block;font-size:13px;color:#b4b6bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fr div{flex:1}.fold h4{margin-bottom:12px}
+.voice{display:flex;align-items:center;gap:3px;height:26px}.voice i{width:4px;border-radius:2px;background:#ffb800}
+.tr{font-size:14px;color:#b4b6bd;margin:6px 0 14px}
+.feats{display:grid;gap:22px;margin-top:28px}.feats p{margin-top:3px}
+/* como tú */
+.say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,52px)}
+.say>div{display:flex;flex-direction:column;gap:8px;background:#17181b;color:#f4f4f5;border-radius:28px 28px 8px 28px;padding:22px}.say b{font-size:19px;margin-bottom:6px}.say span{font-size:15px;color:#b4b6bd;margin-top:auto;padding-top:14px}
+.say .pb,.say .pb.me{font-size:18px}
 /* no contesta */
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
 .two>div>p{margin-top:18px;font-size:18px;max-width:34em}
@@ -66,9 +101,9 @@ input::placeholder{color:#6a6c75}
 .left q{quotes:none;background:#eceef1;padding:12px 18px;border-radius:20px 20px 20px 5px;font-size:18px}
 .left span{font-weight:700;font-size:16px;color:#6b4600}
 /* mandos */
-#ctl{background:var(--a)}
+#ctl{background:var(--k);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,56px)}
-.grid>div{border-top:3px solid var(--k);padding-top:16px}.grid .k{font-size:38px;font-weight:900;line-height:1.1;letter-spacing:-.02em;display:block;margin-bottom:8px}
+.grid>div{border-top:3px solid var(--a);padding-top:16px}.grid p{color:#c9cbd1}#mac-app .grid>div{border-color:currentColor}#mac-app .grid p{color:inherit}.grid .k{color:var(--a)}#mac-app .grid .k{color:inherit}.grid .k{font-size:38px;font-weight:900;line-height:1.1;letter-spacing:-.02em;display:block;margin-bottom:8px}
 /* privacidad */
 dl{margin:0;display:grid}dl div{padding:20px 0;border-bottom:1px solid #d9dbe0}dl div:first-child{border-top:1px solid #d9dbe0}dt{font-weight:800;font-size:19px}dd{margin:4px 0 0;color:var(--mut)}
 #need{background:var(--soft)}
@@ -76,31 +111,65 @@ details{border-bottom:2px solid var(--k)}summary{cursor:pointer;font-weight:800;
 .need{list-style:none;margin:24px 0 0;padding:0;font-size:18px}.need li{padding:10px 0 10px 34px;position:relative}.need li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;background:var(--a);border-radius:7px 7px 2px 7px}
 #end{background:var(--k);color:#fff;--ring:var(--a)}#end .go{background:var(--a);color:var(--k)}#end form{margin-top:26px}
 footer{background:var(--k);color:#c9cbd1;font-size:15px;padding:28px max(5vw,16px) 40px}footer .in{border-top:1px solid #3a3c43;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
-@media(max-width:980px){.hero,.two{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){nav{gap:14px}nav a:not(.logo){display:none}.mac{grid-template-columns:minmax(0,1fr);height:520px}.side{display:none}.chat{margin:0;border-radius:0}.path,.grid{grid-template-columns:minmax(0,1fr)}.go{flex:1 0 auto}}
+@media(max-width:980px){.hero,.two{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.faces,.say{grid-template-columns:minmax(0,1fr)}.faces .watch{width:270px}nav{gap:14px}nav a:not(.logo){display:none}}
+@media(max-width:620px){.mac{grid-template-columns:minmax(0,1fr);height:520px}.side{display:none}.chat{margin:0;border-radius:0}.grid{grid-template-columns:minmax(0,1fr)}.go{flex:1 0 auto}
+.stage{flex-direction:column}.stage .phone{height:500px}.stage .watch{margin:84px 0 104px;width:270px;order:-1}.fold{grid-template-columns:minmax(0,1fr);margin:10px 8px}.fold>div:first-child{display:none}.fold>div+div{border:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header id="top" class="band"><div class="in">
-<nav><a class="logo" href="#top"><b>ch</b>Chatty</a><a href="#how" data-en="How it works">Cómo funciona</a><a href="#privacy" data-en="Privacy">Privacidad</a><button id="lang" type="button">English</button></nav>
+<nav><a class="logo" href="#top"><b>ch</b>Chatty</a><a href="#watch" data-en="Watch">Reloj</a><a href="#phone" data-en="Phone">Teléfono</a><a href="#mac-app">Mac</a><a href="#privacy" data-en="Privacy">Privacidad</a><button id="lang" type="button">English</button></nav>
 <div class="hero"><div>
-<h1 data-en="Your Mac answers your texts. You decide if they go out.">Tu Mac contesta tus mensajes. Tú decides si salen.</h1>
-<p class="lead" data-en="Chatty brings your Android texts to a Mac app. It writes the reply the way you would and starts a countdown. Stop it, change it, or let your phone send it.">Chatty lleva los mensajes de tu Android a una app de Mac. Escribe la respuesta como lo harías tú y pone un reloj en marcha. Párala, cámbiala o deja que la envíe tu teléfono.</p>
+<h1 data-en="They text you and your reply is ready. It just needs your tap.">Te escriben y la respuesta ya está lista. Solo falta tu toque.</h1>
+<p class="lead" data-en="Chatty writes the reply the way you would and shows it on your watch, your phone or your Mac. Send it, change it or drop it.">Chatty escribe la respuesta como lo harías tú y te la enseña en el reloj, en el teléfono o en tu Mac. La envías, la cambias o la descartas.</p>
 <form><input id="mail-top" class="mail" type="email" name="email" maxlength="254" required autocomplete="email" aria-label="Correo" placeholder="tu@correo.com"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="go" data-en="Let me know">Avísame</button></form>
 <p class="note" role="status" data-en="In testing: you can’t download it yet. We’ll write once, when it’s ready.">En pruebas: todavía no se puede descargar. Te escribiremos una vez, cuando esté lista.</p>
 </div>
+<div><div class="stage"><div class="phone" id="d-phone"></div><div class="watch" id="d-watch"></div></div>
+<p class="demo-note" data-en="Try it: tap Send on the watch or the phone.">Pruébalo: toca Enviar en el reloj o en el teléfono.</p></div>
+</div></div></header>
+
+<section id="how" class="band"><div class="in"><h2 data-en="It writes like you, to each person">Escribe como tú, y a cada quien como le escribes</h2>
+<p style="margin-top:18px;font-size:18px;max-width:40em" data-en="It learns from your own messages: long or short, with or without emoji, and the words you never use. The same “thank you” gets three different replies.">Aprende de tus propios mensajes: si escribes largo o corto, con emojis o sin ellos, y qué palabras no dices nunca. El mismo «gracias» recibe tres respuestas distintas.</p>
+<div class="say">
+<div><b data-en="Ana, your sister">Ana, tu hermana</b><p class="pb" data-en="thanks for picking me up!!">gracias por buscarme!!</p><p class="pb me" data-en="anytime sis 😘">de nada hermanita 😘</p><span data-en="With her, short and with a kiss">Con ella, corto y con un beso</span></div>
+<div><b data-en="Luis, from soccer">Luis, del fútbol</b><p class="pb" data-en="thanks for picking me up!!">gracias por buscarme!!</p><p class="pb me" data-en="lol you owe me a coffee bro">jajaja me debes un café bro</p><span data-en="With him, always a joke">Con él, siempre una broma</span></div>
+<div><b data-en="Marta, from work">Marta, del trabajo</b><p class="pb" data-en="thanks for picking me up!!">gracias por buscarme!!</p><p class="pb me" data-en="You’re welcome, Marta. Have a good afternoon.">Con gusto, Marta. Que tengas buena tarde.</p><span data-en="With her, no emoji">Con ella, sin emojis</span></div>
+</div></div></section>
+
+<section id="watch" class="band"><div class="in"><div class="top"><h2 data-en="On your watch, it opens by itself">En el reloj se abre sola</h2>
+<p data-en="A text comes in, your wrist taps you and Chatty is already there: what they wrote, in large type, and your reply underneath. You never look for the app or take out your phone.">Llega un mensaje, el reloj vibra y Chatty ya está ahí: lo que te escribieron, en letra grande, y tu respuesta debajo. Sin buscar la app ni sacar el teléfono.</p></div>
+<div class="faces">
+<div><div class="watch"><div class="w-n">Luis</div><div class="w-c long"><div class="opt on" data-en="on my way">ya voy saliendo</div><div class="opt" data-en="about an hour">como en una hora</div><div class="opt" data-en="I’ll let you know">te aviso</div></div></div>
+<h3 data-en="Three replies to pick from">Tres respuestas para elegir</h3><p data-en="When only you know the answer, it doesn’t make one up. Turn the bezel and tap the right one.">Si la respuesta solo la sabes tú, no se la inventa. Giras el aro y tocas la buena.</p></div>
+<div><div class="watch"><div class="w-n" data-en="I heard this">Esto entendí</div><div class="w-c"><div class="wb me" data-en="I’ll call you when I get out">te llamo cuando salga</div></div><span class="wbtn" style="left:11.3%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="wbtn go2" data-en="Send">Enviar</span><span class="wbtn" style="left:70.4%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg></span></div>
+<h3 data-en="Or say it out loud">O díselo con la voz</h3><p data-en="You see what it understood before it goes out.">Te enseña lo que entendió antes de enviarlo.</p></div>
+<div><div class="watch"><div class="w-mid"><span class="num">2</span><b data-en="to answer">por contestar</b></div></div>
+<h3 data-en="How many are waiting">Cuántos te esperan</h3><p data-en="A tile next to your watch face. Just the number: no names in sight.">Un mosaico junto a la esfera. Solo el número: ningún nombre a la vista.</p></div>
+</div></div></section>
+
+<section id="phone" class="band"><div class="in two"><div><h2 data-en="On your phone, even with no internet">En el teléfono, hasta sin internet</h2>
+<div class="feats">
+<div><h3 data-en="Its own AI, inside the phone">Su propia IA, dentro del teléfono</h3><p data-en="It writes with no connection and your messages stay on the phone. If you’d rather use an online AI, you switch it on yourself.">Escribe sin conexión y tus mensajes no salen de ahí. Si prefieres una IA por internet, la activas tú.</p></div>
+<div><h3 data-en="It turns voice notes into text">Pasa a texto las notas de voz</h3><p data-en="It reads them on the phone itself and prepares a reply. You always send that one.">Las transcribe en el propio teléfono y te prepara la respuesta. Esa siempre la envías tú.</p></div>
+<div><h3 data-en="Unlock, and there it is">Desbloqueas y ahí está</h3><p data-en="The reply opens ready to send or edit. On the lock screen, from the notification.">La respuesta se abre lista para enviar o corregir. Con la pantalla bloqueada, desde el aviso.</p></div>
+<div><h3 data-en="It works without your Mac">Funciona sin tu Mac</h3><p data-en="You choose which one answers, so nobody gets two replies. On a foldable, open it and see the list and the chat side by side.">Tú eliges cuál de los dos contesta, y así nadie recibe dos respuestas. En un plegable, lo abres y ves la lista y el chat a la vez.</p></div>
+</div></div>
+<div class="fold"><div><h4>Chatty</h4><div class="fr on"><span class="pav">A</span><div><b>Ana</b><span data-en="Reply ready">Respuesta lista</span></div></div><div class="fr"><span class="pav" style="background:#8fb8ff">L</span><div><b>Luis</b><span data-en="hahaha so good">jajaja buenísimo</span></div></div><div class="fr"><span class="pav" style="background:#7fddb8">M</span><div><b>Marta</b><span data-en="Over to you">Este te lo dejo a ti</span></div></div></div>
+<div><h4>Ana</h4><div class="pb"><div class="voice"><i style="height:8px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:6px"></i></div></div><p class="tr" data-en="Voice note: “I’m home, thanks for everything today”">Nota de voz: «ya llegué a la casa, gracias por todo hoy»</p><div class="pb me" data-en="so glad you’re home sis, get some rest 😘">qué bueno que llegaste hermanita, descansa 😘</div><div class="pbtns" aria-hidden="true" style="grid-template-columns:2fr 1fr"><span class="fake x" data-en="Send">Enviar</span><span class="fake" data-en="Cancel">Cancelar</span></div></div></div>
+</div></section>
+
+<section id="mac-app" class="band"><div class="in"><div class="two"><div><h2 data-en="On your Mac, it replies while you work">En tu Mac contesta mientras trabajas</h2>
+<p data-en="All your Android messages in one app, with a countdown you can see. If you do nothing, your phone sends the reply. If you change the text, the countdown stops.">Todos tus mensajes de Android en una app, con una cuenta atrás a la vista. Si no haces nada, tu teléfono envía la respuesta. Si cambias el texto, el reloj se para.</p></div>
 <div><div class="mac" id="mac">
 <div class="side"><div class="dots"><i></i><i></i><i></i></div><div id="rows"></div></div>
 <div class="chat"><b>Ana</b><div id="msgs" style="display:contents"></div></div>
 <div class="card" id="card" aria-live="off"></div></div>
-<div class="pick" id="pick" role="group" aria-label="Skin"></div></div>
-</div></div></header>
-
-<section id="how" class="band"><div class="in"><h2 data-en="From their text to your reply">De su mensaje a tu respuesta</h2>
-<div class="path">
-<div><div class="big"><svg viewBox="0 0 52 52" fill="currentColor"><path d="M14 6h24a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14H4a4 4 0 0 1-4-4V20A14 14 0 0 1 14 6z"/></svg></div><h3 data-en="A text comes in">Llega un mensaje</h3><p data-en="You see it on the Mac, with the person’s name and text, without picking up the phone.">Lo ves en el Mac, con el nombre y el texto, sin coger el teléfono.</p></div>
-<div><div class="big">Aa</div><h3 data-en="Chatty writes the reply">Chatty escribe la respuesta</h3><p data-en="It follows the conversation, in their language, and copies how you write: long or short, with or without emoji.">Sigue la conversación, en su idioma, y copia tu forma de escribir: larga o corta, con emojis o sin ellos.</p></div>
-<div><div class="big" style="font-variant-numeric:tabular-nums">0:30</div><h3 data-en="The countdown runs">Corre el reloj</h3><p data-en="You choose how long. If you edit the text, the countdown stops.">Tú eliges cuánto dura. Si cambias el texto, el reloj se para.</p></div>
-<div><div class="big"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="5"><rect x="13" y="3" width="26" height="46" rx="6"/><path d="M22 41h8"/></svg></div><h3 data-en="Your phone sends it">La envía tu teléfono</h3><p data-en="It goes out from your number, with the signature you choose.">Sale desde tu número y con la firma que tú elijas.</p></div>
+<div class="pick" id="pick" role="group" aria-label="Skin"></div></div></div>
+<div class="grid">
+<div><span class="k">⌘S</span><h3 data-en="Send it now">Enviar ya</h3><p data-en="Two keys and it’s gone, from any app. ⌘. cancels it.">Dos teclas y sale, estés en la app que estés. Con ⌘. la cancelas.</p></div>
+<div><span class="k" data-en="A daily recap">Un resumen</span><h3 data-en="By email">Por correo</h3><p data-en="What they wrote and what Chatty replied, as often as you like.">Qué te escribieron y qué contestó Chatty, cada cuanto tú digas.</p></div>
+<div><span class="k" data-en="Your AI">Tu IA</span><h3 data-en="You pick which one writes">Eliges cuál escribe</h3><p data-en="Claude, or one that runs on your Mac and sends nothing out.">Claude, o una que funciona dentro de tu Mac y no saca nada.</p></div>
 </div></div></section>
 
 <section class="band"><div class="in two"><div><h2 data-en="It knows when to stay quiet">Sabe cuándo callarse</h2>
@@ -115,28 +184,29 @@ footer{background:var(--k);color:#c9cbd1;font-size:15px;padding:28px max(5vw,16p
 
 <section id="ctl" class="band"><div class="in"><h2 data-en="You set the rules">Las reglas las pones tú</h2>
 <div class="grid">
-<div><span class="k">⌘S</span><h3 data-en="Send it now">Enviar ya</h3><p data-en="Like the reply? Two keys and it’s gone, from any app.">¿Te gusta la respuesta? Dos teclas y sale, estés en la app que estés.</p></div>
-<div><span class="k">8:00–22:00</span><h3 data-en="Hours and days">Horario y días</h3><p data-en="Outside your hours the reply is ready, but it waits for you.">Fuera de tu horario la respuesta queda lista, pero te espera.</p></div>
+<div><span class="k" data-en="Ask me">Pregúntame</span><h3 data-en="Always, or only when it matters">Siempre, o solo cuando importe</h3><p data-en="You can approve every reply, or let the simple ones go: a greeting, a thank-you, a heart.">Puedes aprobar cada respuesta, o dejar que salgan solas las sencillas: un saludo, un «gracias», un corazón.</p></div>
+<div><span class="k" style="font-variant-numeric:tabular-nums">0:05</span><h3 data-en="Time to stop it">Tiempo para pararla</h3><p data-en="Nothing goes out on its own without a countdown. You choose how long.">Nada sale solo sin una cuenta atrás. Tú eliges cuánto dura.</p></div>
+<div><span class="k">8:00–22:00</span><h3 data-en="Your hours">Tu horario</h3><p data-en="Outside your hours the reply is ready, but it waits for you.">Fuera de tu horario la respuesta queda lista, pero te espera.</p></div>
 <div><span class="k" data-en="3 per person">3 por persona</span><h3 data-en="A limit">Un límite</h3><p data-en="You choose how many replies in a row each person can get.">Eliges cuántas respuestas automáticas puede recibir cada persona.</p></div>
 <div><span class="k" data-en="Everyone but…">Todos menos…</span><h3 data-en="Leave people out">Personas excluidas</h3><p data-en="Turn replies off for anyone you’d rather answer yourself.">Quita las respuestas a quien prefieras contestar tú.</p></div>
-<div><span class="k" data-en="A daily recap">Un resumen</span><h3 data-en="By email">Por correo</h3><p data-en="What they wrote and what Chatty replied, as often as you like.">Qué te escribieron y qué contestó Chatty, cada cuanto tú digas.</p></div>
-<div><span class="k">ES / EN</span><h3 data-en="Two languages">Dos idiomas</h3><p data-en="The app in Spanish or English. Replies, in the language they write to you.">La app, en español o inglés. Las respuestas, en el idioma en que te escriben.</p></div>
+<div><span class="k" data-en="Your signature">Tu firma</span><h3 data-en="On what goes out by itself">En lo que sale solo</h3><p data-en="Such as “Alex’s assistant”. What you send yourself carries none.">Por ejemplo, «Asistente de Alex». Lo que envías tú va sin firma.</p></div>
 </div></div></section>
 
 <section id="privacy" class="band"><div class="in two"><div><h2 data-en="Where your messages go">Adónde van tus mensajes</h2><p data-en="An app that reads your texts owes you a straight answer. Here it is.">Una app que lee tus mensajes te debe una respuesta clara. Es esta.</p></div>
 <dl>
-<div><dt data-en="To the AI you choose">A la IA que tú elijas</dt><dd data-en="To write a reply, the recent texts of that chat go to that AI. With Apple’s, they stay on your Mac.">Para escribir una respuesta, los últimos mensajes de ese chat van a esa IA. Con la de Apple, no salen de tu Mac.</dd></div>
-<div><dt data-en="Not to a Chatty server">No a un servidor de Chatty</dt><dd data-en="There isn’t one. The Mac and the phone talk directly over your wifi.">No hay ninguno. El Mac y el teléfono hablan directamente por tu wifi.</dd></div>
-<div><dt data-en="Seven days of replies, on your Mac">Siete días de respuestas, en tu Mac</dt><dd data-en="Chatty keeps what it sent for your recap, then deletes it.">Chatty guarda lo que envió para hacerte el resumen, y después lo borra.</dd></div>
+<div><dt data-en="To the AI you choose">A la IA que tú elijas</dt><dd data-en="To write a reply, it needs the recent texts of that chat. With the AI inside your phone or your Mac, they don’t leave the device. With an online one, they go to that company.">Para escribir una respuesta necesita los últimos mensajes de ese chat. Con la IA de dentro del teléfono o de tu Mac, no salen del aparato. Con una por internet, van a esa empresa.</dd></div>
+<div><dt data-en="Not to a Chatty server">No a un servidor de Chatty</dt><dd data-en="There isn’t one. Your Mac and phone talk over your wifi; your phone and watch, over the Wear OS link.">No hay ninguno. Tu Mac y el teléfono hablan por tu wifi; el teléfono y el reloj, por el enlace de Wear OS.</dd></div>
+<div><dt data-en="What each device keeps">Lo que guarda cada aparato</dt><dd data-en="The Mac, seven days of sent replies for your recap. The phone, how you write, encrypted, and you can review and delete it. The watch, no messages.">Tu Mac, siete días de respuestas enviadas para el resumen. El teléfono, tu forma de escribir, cifrada, y puedes verla y borrarla. El reloj, ningún mensaje.</dd></div>
 </dl></div></section>
 
 <section id="need" class="band"><div class="in two" style="align-items:start"><div><h2 data-en="What you need">Qué necesitas</h2>
-<ul class="need"><li data-en="A Mac with macOS 14 or later">Un Mac con macOS 14 o posterior</li><li data-en="An Android phone with Google Messages">Un teléfono Android con Google Messages</li><li data-en="The phone app, Chatty Cartero, to send on its own">La app del teléfono, Chatty Cartero, para enviar sola</li><li data-en="Both on the same wifi">Los dos en el mismo wifi</li></ul></div>
+<ul class="need"><li data-en="An Android 12 or later phone with Google Messages">Un teléfono con Android 12 o posterior y Google Messages</li><li data-en="For the AI inside the phone, a powerful one: we test on a foldable with 12 GB of memory">Para la IA de dentro del teléfono, uno potente: la probamos en un plegable con 12 GB de memoria</li><li data-en="If you want it on your wrist, a watch with Wear OS 3 or later">Si la quieres en la muñeca, un reloj con Wear OS 3 o posterior</li><li data-en="If you want it on your desk, a Mac with macOS 14 or later">Si la quieres en el escritorio, un Mac con macOS 14 o posterior</li></ul></div>
 <div>
-<details open><summary data-en="Does it work with an iPhone?">¿Funciona con iPhone?</summary><p data-en="No. Chatty is for people with a Mac and an Android phone.">No. Chatty es para quien tiene un Mac y un teléfono Android.</p></details>
+<details open><summary data-en="Does it work with an iPhone?">¿Funciona con iPhone?</summary><p data-en="No. The phone has to be Android, because that’s the one that sends your messages.">No. El teléfono tiene que ser Android, porque es el que envía tus mensajes.</p></details>
+<details><summary data-en="Do I need all three?">¿Necesito los tres aparatos?</summary><p data-en="No, just the phone. The watch and the Mac are optional. The Mac helps it learn how you write faster.">No, solo el teléfono. El reloj y el Mac son opcionales. Con el Mac aprende antes cómo escribes.</p></details>
 <details><summary data-en="How much will it cost?">¿Cuánto costará?</summary><p data-en="It isn’t decided. If you join the list, you’ll know before it launches.">No está decidido. Si te apuntas, lo sabrás antes de que salga.</p></details>
 <details><summary data-en="Will people know an AI replied?">¿Sabrán que contestó una IA?</summary><p data-en="Automatic replies carry a signature, such as “Alex’s assistant”, and you can change it.">Las respuestas automáticas llevan una firma, como «Asistente de Alex», y tú puedes cambiarla.</p></details>
-<details><summary data-en="Is it made by Google?">¿Es de Google?</summary><p data-en="No. Chatty is an independent app, not affiliated with Google. Google Messages is a trademark of Google.">No. Chatty es una app independiente, sin relación con Google. Google Messages es una marca de Google.</p></details>
+<details><summary data-en="Is it made by Google?">¿Es de Google?</summary><p data-en="No. Chatty is an independent app, not affiliated with Google. Google Messages, Android and Wear OS are trademarks of Google.">No. Chatty es una app independiente, sin relación con Google. Google Messages, Android y Wear OS son marcas de Google.</p></details>
 </div></div></section>
 
 <section id="end" class="band"><div class="in"><h2 data-en="Want to try it first?">¿Quieres probarla antes que nadie?</h2>
@@ -151,11 +221,21 @@ carbon:{es:'Carbón',en:'Charcoal',av:['#ffb800','#8fb8ff','#7fddb8','#ffa590'],
 miel:{es:'Miel',en:'Honey',av:['#fff','#fff','#fff','#fff'],v:{...base,'--g':'#17181b','--gi':'#fff','--list':'#ffb800','--lt':'#17181b','--sel':'#17181b','--selt':'#fff','--chat':'#fff','--ct':'#17181b','--line':'#fff','--cr':'26px 0 0 26px','--cm':'0','--th':'#ffe9ad','--tht':'#17181b','--me':'#17181b','--mei':'#fff','--me2':'#ffb800','--me2i':'#17181b','--b2':'#ffe9ad','--cardbg':'#fff','--cardt':'#17181b','--cardl':'2px solid #17181b','--tr':'#ffe9ad','--rg':'#ffb800','--ar':'50%','--al':'2px solid #17181b','--r2':'28px','--ring':'#ffb800'}},
 consola:{es:'Consola',en:'Console',av:['transparent','transparent','transparent','transparent'],v:{...base,'--f':'"JetBrains Mono",monospace','--g':'#f3e3bc','--gi':'#17181b','--list':'#0b0c0b','--lt':'#f3e3bc','--sel':'#ffb800','--selt':'#0b0c0b','--chat':'#0b0c0b','--ct':'#f3e3bc','--line':'#3a3220','--cr':'0','--cm':'0','--th':'#0b0c0b','--tht':'#f3e3bc','--thl':'1px solid #6b5c38','--me':'#ffb800','--mei':'#0b0c0b','--me2':'#ffb800','--me2i':'#0b0c0b','--b2':'#2a2519','--cardbg':'#0b0c0b','--cardt':'#f3e3bc','--cardl':'1px solid #ffb800','--tr':'#2a2519','--rg':'#ffb800','--r':'0px','--t':'0px','--r2':'0','--ar':'0','--al':'1px solid currentColor','--ring':'transparent'}},
 neon:{es:'Neón',en:'Neon',av:['#ff7ac2','#5ce1e6','#ffd25c','#b79cff'],v:{...base,'--f':'Outfit,sans-serif','--g':'#5ce1e6','--gi':'#1b0a2a','--list':'#1b1440','--lt':'#f5f1ff','--sel':'#35287a','--selt':'#f5f1ff','--chat':'#120c2e','--ct':'#f5f1ff','--line':'#35287a','--cr':'28px','--cm':'8px','--th':'#35287a','--tht':'#f5f1ff','--me':'#ff7ac2','--mei':'#1b0a2a','--me2':'#ff7ac2','--me2i':'#1b0a2a','--b2':'#35287a','--cardbg':'#241a54','--cardt':'#f5f1ff','--cardl':'1px solid #5ce1e6','--tr':'#35287a','--rg':'#5ce1e6','--r':'22px','--t':'22px','--r2':'22px','--ar':'50%','--ring':'transparent'}}};
-const T={es:{rows:[['Ana','¿vienes al partido?'],['Luis','jajaja buenísimo'],['Marta','gracias!!'],['Pablo','ok 👍']],a:'te guardé un sitio 😄',q:'¿vienes al partido mañana?',r:'claro q sí!! a qué hora empieza?',sig:'— Asistente de Alex',time:'Tiempo para auto respuesta',now:'Enviar ya ⌘S',no:'Cancelar',sent:'Enviada desde tu teléfono',off:'Cancelada. No ha salido nada.',again:'Ver otra vez',ok:'Listo. Te escribiremos cuando Chatty esté lista.',busy:'Has probado varias veces. Inténtalo dentro de una hora.',fail:'No se ha podido guardar tu correo. Inténtalo otra vez.',bad:'Revisa el correo: parece que falta algo.',me:'dale, gracias',b:'ya tengo las entradas!!'},
-en:{rows:[['Ana','are you coming to the game?'],['Luis','hahaha so good'],['Marta','thank you!!'],['Pablo','ok 👍']],a:'saved you a seat 😄',q:'are you coming to the game tomorrow?',r:'of course!! what time does it start?',sig:'— Alex’s assistant',time:'Time to auto-reply',now:'Send now ⌘S',no:'Cancel',sent:'Sent from your phone',off:'Canceled. Nothing went out.',again:'Watch again',ok:'Done. We’ll write when Chatty is ready.',busy:'That’s several tries. Please try again in an hour.',fail:'We couldn’t save your email. Please try again.',bad:'Check the email: something looks off.',me:'ok, thanks',b:'got the tickets!!'}};
+const T={es:{rows:[['Ana','qué emoción lo de mañana!!'],['Luis','jajaja buenísimo'],['Marta','gracias!!'],['Pablo','ok 👍']],a:'te guardé un puesto al lado mío',q:'qué emoción lo de mañana!!',r:'siii qué emoción!! gracias por todo 😄',sig:'— Asistente de Alex',time:'Tiempo para auto respuesta',now:'Enviar ya ⌘S',no:'Cancelar',sent:'Enviada desde tu teléfono',off:'Cancelada. No ha salido nada.',again:'Ver otra vez',ok:'Listo. Te escribiremos cuando Chatty esté lista.',busy:'Has probado varias veces. Inténtalo dentro de una hora.',fail:'No se ha podido guardar tu correo. Inténtalo otra vez.',bad:'Revisa el correo: parece que falta algo.',me:'dale, gracias',b:'ya tengo las entradas!!'},
+en:{rows:[['Ana','so excited for tomorrow!!'],['Luis','hahaha so good'],['Marta','thank you!!'],['Pablo','ok 👍']],a:'saved you a seat next to me',q:'so excited for tomorrow!!',r:'yesss so excited!! thanks for everything 😄',sig:'— Alex’s assistant',time:'Time to auto-reply',now:'Send now ⌘S',no:'Cancel',sent:'Sent from your phone',off:'Canceled. Nothing went out.',again:'Watch again',ok:'Done. We’ll write when Chatty is ready.',busy:'That’s several tries. Please try again in an hour.',fail:'We couldn’t save your email. Please try again.',bad:'Check the email: something looks off.',me:'ok, thanks',b:'got the tickets!!'}};
 let lang=/^es/i.test(navigator.language)?'es':'en',skin='carbon',st='run',left=15,total=15;
 $$('[data-en]').forEach(e=>e.dataset.es=e.textContent);
 const h=(s)=>{const t=document.createElement('template');t.innerHTML=s;return t.content};
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const D={es:{q:'gracias por todo hoy!!',r:'de nada hermanita, cuando quieras 😘',p:'Preparando…',go:'Enviar',no:'Cancelar',to:'Enviada a',off:'Descartada',none:'No salió nada',again:'Otra vez',say:'Dictar',title:'Tu respuesta',sub:'Acaba de escribirte'},
+en:{q:'thanks for everything today!!',r:'anytime sis 😘',p:'Writing…',go:'Send',no:'Cancel',to:'Sent to',off:'Dropped',none:'Nothing went out',again:'Again',say:'Dictate',title:'Your reply',sub:'Just texted you'}};
+let step='in',timer;
+const demo=()=>{const t=D[lang],end=step==='sent'||step==='off';clearTimeout(timer);
+ $('#d-watch').replaceChildren(h(end?`<div class="w-mid"><i>${step==='sent'?OK:X}</i><span>${step==='sent'?t.to:t.off}</span><b>${step==='sent'?'Ana':t.none}</b><button type="button" data-w="in">${t.again}</button></div>`
+ :`<div class="w-n">Ana</div><div class="w-c"><div class="wb">${t.q}</div>${step==='in'?`<small>${t.p}</small>`:`<div class="wb me">${t.r}</div>`}</div>${step==='in'?'':`<button type="button" class="wbtn" style="left:11.3%" data-w="off" aria-label="${t.no}">${X}</button><button type="button" class="wbtn go2" data-w="sent">${t.go}</button><span class="wbtn" style="left:70.4%" aria-hidden="true">${MIC}</span>`}`));
+ $('#d-phone').replaceChildren(h(`<span class="time">9:41</span><h4>${t.title}</h4><div class="who"><span class="pav">A</span><div><b>Ana</b><span>${t.sub}</span></div></div><div class="pb">${t.q}</div>${step==='in'?`<p class="wait">${t.p}</p>`:step==='off'?'':`<div class="pb me">${t.r}</div>`}<div class="pbtns">${step==='ready'?`<button type="button" class="x" data-w="sent">${t.go}</button><button type="button" data-w="off">${t.no}</button>`:end?`<p class="wait">${step==='sent'?t.to+' Ana':t.off+'. '+t.none+'.'}</p>`:''}</div>`));
+ if(step==='in')timer=setTimeout(()=>{step='ready';demo()},1800)};
+$('.stage').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){step=b.dataset.w;demo()}});
 const card=()=>{const t=T[lang],c=$('#card');
  if(st!=='run'){c.replaceChildren(h(`<b>${st==='sent'?t.sent:t.off}</b><div class="btns"><button class="x" data-d="again">${t.again}</button></div>`));return}
  c.replaceChildren(h(`<div class="t"><span class="av" style="background:${S[skin].av[0]};color:${skin==='consola'?'inherit':'#17181b'}">A</span><div><b>Ana</b><span>${t.q}</span></div><svg class="ring" viewBox="0 0 52 52" role="img" aria-label="${t.time}"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--tr)" stroke-width="5"/><circle id="arc" cx="26" cy="26" r="22" fill="none" stroke="var(--rg)" stroke-width="5" stroke-linecap="round" pathLength="100" transform="rotate(-90 26 26)"/><text id="sec" x="26" y="32" text-anchor="middle"></text></svg></div><div class="m me">${t.r}</div><p>${t.time}</p><div class="btns"><button class="x" data-d="sent">${t.now}</button><button data-d="off">${t.no}</button></div>`));tick(0)};
@@ -166,13 +246,14 @@ const draw=()=>{const t=T[lang];for(const[k,v]of Object.entries(S[skin].v))docum
  $$('.mail').forEach(i=>{i.placeholder=lang==='es'?'tu@correo.com':'you@email.com';i.ariaLabel=lang==='es'?'Correo':'Email'});
  $('#rows').replaceChildren(h(t.rows.map(([n,s],i)=>`<div class="row${i?'':' on'}"><span class="av" style="background:${S[skin].av[i]};${skin==='consola'?'color:inherit':''}">${n[0]}</span><div><b>${n}</b><span>${s}</span></div></div>`).join('')));
  $('#msgs').replaceChildren(h(`<div class="m">${t.b}</div><div class="m me">${t.me}</div><div class="m">${t.a}</div><div class="m">${t.q}</div>${st==='sent'?`<div class="m me">${t.r}<small>${t.sig}</small></div>`:''}`));
- $('#pick').replaceChildren(h(Object.entries(S).map(([k,s])=>`<button type="button" data-s="${k}" aria-pressed="${k===skin}"><i style="background:linear-gradient(135deg,${s.v['--list']} 50%,${s.v['--me']} 50%)"></i>${s[lang]}</button>`).join('')));card()};
-$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){skin=b.dataset.s;draw();$(`[data-s=${skin}]`).focus()}});
+ $('#pick').replaceChildren(h(Object.entries(S).map(([k,s])=>`<button type="button" data-s="${k}" aria-pressed="${k===skin}"><i style="background:linear-gradient(135deg,${s.v['--list']} 50%,${s.v['--me']} 50%)"></i>${s[lang]}</button>`).join('')));card();demo()};
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){skin=b.dataset.s;draw();$(`[data-s=${skin}]`).focus({preventScroll:true})}});
 $('#card').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)go(b.dataset.d)});
 $('#lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';draw()});
 $$('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('.go'),n=f.nextElementSibling;b.disabled=true;let k='fail';
  try{const r=await fetch('/api/v1/chatty/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value.trim(),language:lang,website:f.website.value})});k=r.ok?'ok':r.status===429?'busy':r.status===422?'bad':'fail'}catch{}
  for(const l of['es','en'])n.dataset[l]=T[l][k];n.textContent=T[lang][k];b.disabled=false;if(k==='ok')f.querySelector('.mail').value=''}));
-setInterval(()=>{if(st==='run'&&!document.hidden)tick(.25)},250);
+let seen=false;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.4});io.observe($('#mac'));
+setInterval(()=>{if(st==='run'&&seen&&!document.hidden)tick(.25)},250);
 draw();
 }</script></body></html>
