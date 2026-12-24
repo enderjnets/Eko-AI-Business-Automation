@@ -23,10 +23,16 @@ class FakeSession:
         self.saved = {}
         self.phones = {}
         self.newsletter = set()
+        self.answers = {}
 
     async def execute(self, statement):
         if statement.is_update:
-            self.newsletter.add(statement.compile().params["email_1"])
+            params = dict(statement.compile().params)
+            email = params.pop("email_1")
+            if "newsletter_at" in str(statement).split("WHERE")[0]:
+                self.newsletter.add(email)
+            elif email in self.saved:
+                self.answers.setdefault(email, {}).update(params)
             return None
         compiled = statement.compile(dialect=postgresql.dialect())
         values = compiled.params
@@ -34,6 +40,8 @@ class FakeSession:
         if is_new:
             self.saved[values["email"]] = values["language"]
             self.phones[values["email"]] = values["phone"]
+            if values["wants_iphone"]:
+                self.answers[values["email"]] = {"platform": values["platform"], "wants_iphone": True}
             if "now()" in str(compiled):
                 self.newsletter.add(values["email"])
 
@@ -77,6 +85,7 @@ def page():
                 headers={"cf-connecting-ip": ip},
             )
 
+        join.client = client
         yield join, session, send
 
 
@@ -166,3 +175,32 @@ def test_can_add_the_newsletter_later_and_an_empty_box_keeps_it(page):
     join()
     assert session.newsletter == {"ana@example.com"}
     assert send.await_count == 1
+
+
+def test_phone_question_after_signing_up(page):
+    join, session, send = page
+    url = "/api/v1/chatty/waitlist/phone"
+    join()
+    ask = lambda **body: join.client.post(url, json={"email": "Ana@example.com", **body})  # noqa: E731
+    assert ask(platform="iphone").json() == {"status": "ok"}
+    assert ask(wants_iphone=False).status_code == 200
+    assert session.answers == {"ana@example.com": {"platform": "iphone", "wants_iphone": False}}
+    assert ask(platform="android", phone=" Pixel 9 ").status_code == 200
+    assert session.answers["ana@example.com"]["phone"] == "Pixel 9"
+    assert ask(platform="nokia").status_code == 422
+    # Same answer for an address that isn't on the list, and nothing gets created.
+    assert join.client.post(url, json={"email": "x@example.com", "platform": "other"}).json() == {"status": "ok"}
+    assert list(session.saved) == ["ana@example.com"]
+    assert send.await_count == 1
+    assert [ask(platform="android").status_code for _ in range(20)][-1] == 429
+
+
+def test_iphone_interest_from_the_question_list(page):
+    join, session, send = page
+    assert join(wants_iphone=True).status_code == 200
+    assert session.answers["ana@example.com"] == {"platform": "iphone", "wants_iphone": True}
+    assert "iPhone" in send.await_args.kwargs["body"]
+    join("eva@example.com")
+    assert "eva@example.com" not in session.answers
+    join("eva@example.com", wants_iphone=True)
+    assert session.answers["eva@example.com"]["wants_iphone"] is True

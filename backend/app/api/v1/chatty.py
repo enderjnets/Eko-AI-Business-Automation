@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 SIGNUPS_PER_HOUR = 5
+ANSWERS_PER_HOUR = 20
 # Resend's daily quota is shared with client email: a bot must not drain it.
 NOTICES_PER_DAY = 20
 
@@ -30,7 +31,17 @@ class WaitlistSignup(BaseModel):
     language: Literal["es", "en"] = "en"
     phone: str = Field(default="", max_length=60)
     newsletter: bool = False
+    wants_iphone: bool = False
     website: str = ""  # hidden field; only bots fill it in
+
+
+class PhoneAnswer(BaseModel):
+    """The optional questions shown after signing up."""
+
+    email: EmailStr
+    platform: Literal["android", "iphone", "other"] | None = None
+    wants_iphone: bool | None = None
+    phone: str | None = Field(default=None, max_length=60)
 
 
 def _client_key(request: Request) -> str:
@@ -57,7 +68,9 @@ def _under_limit(key: str, limit: int, seconds: int) -> bool:
         return True
 
 
-async def _notify_owner(email: str, language: str, phone: str, newsletter: bool) -> None:
+async def _notify_owner(
+    email: str, language: str, phone: str, newsletter: bool, wants_iphone: bool
+) -> None:
     if not await asyncio.to_thread(_under_limit, "chatty:notices", NOTICES_PER_DAY, 86400):
         logger.warning("Chatty waitlist: daily notice limit reached; signup saved without notice")
         return
@@ -71,6 +84,7 @@ async def _notify_owner(email: str, language: str, phone: str, newsletter: bool)
                 f"<p>Idioma: {'español' if language == 'es' else 'inglés'}.</p>"
                 f"<p>Modelo de teléfono: {escape(phone) or 'no lo dijo'}.</p>"
                 f"<p>Newsletter: {'sí' if newsletter else 'no'}.</p>"
+                + ("<p>La quiere para iPhone.</p>" if wants_iphone else "")
             ),
             ai_generated=False,
         )
@@ -101,6 +115,8 @@ async def join_waitlist(
             language=signup.language,
             phone=signup.phone.strip() or None,
             newsletter_at=func.now() if signup.newsletter else None,
+            platform="iphone" if signup.wants_iphone else None,
+            wants_iphone=True if signup.wants_iphone else None,
         )
         .on_conflict_do_nothing(index_elements=["email"])
         .returning(ChattyWaitlist.id)
@@ -113,9 +129,42 @@ async def join_waitlist(
             .where(ChattyWaitlist.email == email, ChattyWaitlist.newsletter_at.is_(None))
             .values(newsletter_at=func.now())
         )
+    if signup.wants_iphone and not is_new:
+        await db.execute(
+            update(ChattyWaitlist)
+            .where(ChattyWaitlist.email == email)
+            .values(platform="iphone", wants_iphone=True)
+        )
     await db.commit()
     if is_new:
         background.add_task(
-            _notify_owner, email, signup.language, signup.phone.strip(), signup.newsletter
+            _notify_owner,
+            email,
+            signup.language,
+            signup.phone.strip(),
+            signup.newsletter,
+            signup.wants_iphone,
         )
+    return {"status": "ok"}
+
+
+@router.post("/waitlist/phone")
+async def answer_phone(
+    answer: PhoneAnswer, request: Request, db: AsyncSession = Depends(get_db)
+):
+    """Save which phone they use. The answer never reveals whether the address is on the list."""
+    if not await asyncio.to_thread(
+        _under_limit, f"chatty:phone:{_client_key(request)}", ANSWERS_PER_HOUR, 3600
+    ):
+        raise HTTPException(status_code=429, detail="Too many requests")
+    values = answer.model_dump(exclude={"email"}, exclude_none=True)
+    if "phone" in values:
+        values["phone"] = values["phone"].strip() or None
+    if values:
+        await db.execute(
+            update(ChattyWaitlist)
+            .where(ChattyWaitlist.email == answer.email.lower())
+            .values(**values)
+        )
+        await db.commit()
     return {"status": "ok"}
