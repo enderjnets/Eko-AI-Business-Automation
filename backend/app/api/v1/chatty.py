@@ -24,6 +24,13 @@ SIGNUPS_PER_HOUR = 5
 ANSWERS_PER_HOUR = 20
 # Resend's daily quota is shared with client email: a bot must not drain it.
 NOTICES_PER_DAY = 20
+MESSAGES_PER_HOUR = 5
+MESSAGES_PER_DAY = 20
+TOPICS = {
+    "delete": "Quiere borrar sus datos",
+    "data": "Quiere saber qué datos suyos hay guardados",
+    "other": "Tiene una pregunta",
+}
 
 
 class WaitlistSignup(BaseModel):
@@ -42,6 +49,16 @@ class PhoneAnswer(BaseModel):
     platform: Literal["android", "iphone", "other"] | None = None
     wants_iphone: bool | None = None
     phone: str | None = Field(default=None, max_length=60)
+
+
+class ContactMessage(BaseModel):
+    """The form on Chatty's privacy page."""
+
+    email: EmailStr
+    topic: Literal["delete", "data", "other"]
+    message: str = Field(default="", max_length=1000)
+    language: Literal["es", "en"] = "en"
+    website: str = ""  # hidden field; only bots fill it in
 
 
 def _client_key(request: Request) -> str:
@@ -167,4 +184,45 @@ async def answer_phone(
             .values(**values)
         )
         await db.commit()
+    return {"status": "ok"}
+
+
+@router.post("/contact")
+async def contact(message: ContactMessage, request: Request):
+    """Pass a privacy request on to the owner.
+
+    Nothing is stored, so the answer is only "ok" once the email is really out.
+    """
+    if message.website:
+        return {"status": "ok"}
+    text = message.message.strip()
+    if message.topic == "other" and not text:
+        raise HTTPException(status_code=422, detail="Message is empty")
+    if not await asyncio.to_thread(
+        _under_limit, f"chatty:contact:{_client_key(request)}", MESSAGES_PER_HOUR, 3600
+    ):
+        raise HTTPException(status_code=429, detail="Too many requests")
+    if not await asyncio.to_thread(_under_limit, "chatty:contacts", MESSAGES_PER_DAY, 86400):
+        logger.warning("Chatty contact: daily limit reached")
+        raise HTTPException(status_code=503, detail="Try again later")
+    settings = get_settings()
+    topic = TOPICS[message.topic]
+    try:
+        result = await EmailOutreach().send(
+            to_email=settings.CHATTY_NOTIFY_EMAIL or settings.ENDER_NOTIFICATION_EMAIL,
+            subject=f"Chatty: {topic[0].lower() + topic[1:]}",
+            body=(
+                f"<p>{topic}: <strong>{escape(message.email)}</strong></p>"
+                f"<p>Idioma: {'español' if message.language == 'es' else 'inglés'}.</p>"
+                f"<p>{escape(text) or 'No escribió nada más.'}</p>"
+                "<p>Para contestar, escribe a esa dirección. "
+                "«Responder» no le llega a esa persona.</p>"
+            ),
+            ai_generated=False,
+        )
+    except Exception:
+        logger.exception("Chatty contact: message not delivered")
+        raise HTTPException(status_code=503, detail="Try again later")
+    if result.get("status") != "sent":
+        raise HTTPException(status_code=503, detail="Try again later")
     return {"status": "ok"}

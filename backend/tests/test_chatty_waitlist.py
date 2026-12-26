@@ -204,3 +204,50 @@ def test_iphone_interest_from_the_question_list(page):
     assert "eva@example.com" not in session.answers
     join("eva@example.com", wants_iphone=True)
     assert session.answers["eva@example.com"]["wants_iphone"] is True
+
+
+def write(page, ip="1.1.1.1", **body):
+    return page[0].client.post(
+        "/api/v1/chatty/contact",
+        json={"email": "ana@example.com", "topic": "delete", **body},
+        headers={"cf-connecting-ip": ip},
+    )
+
+
+def test_contact_reaches_only_the_owner_and_is_escaped(page):
+    _, session, send = page
+    send.return_value = {"id": "1", "status": "sent"}
+    assert write(page, message=" <b>hola</b> ").json() == {"status": "ok"}
+    sent = send.await_args.kwargs
+    assert sent["to_email"] != "ana@example.com"
+    assert "borrar sus datos" in sent["body"]
+    assert "&lt;b&gt;hola" in sent["body"]
+    assert session.saved == {}
+
+
+def test_contact_never_claims_success_if_the_notice_failed(page):
+    send = page[2]
+    send.side_effect = RuntimeError("quota")
+    assert write(page).status_code == 503
+    send.side_effect = None
+    send.return_value = {"id": "mock", "status": "sent (dev mock)"}
+    assert write(page).status_code == 503
+
+
+def test_contact_rejects_bots_and_bad_input(page):
+    send = page[2]
+    send.return_value = {"id": "1", "status": "sent"}
+    assert write(page, website="http://spam").status_code == 200
+    send.assert_not_awaited()
+    assert write(page, topic="sell").status_code == 422
+    assert write(page, message="x" * 1001).status_code == 422
+    assert write(page, topic="other", message="  ").status_code == 422
+
+
+def test_contact_limits(page):
+    send = page[2]
+    send.return_value = {"id": "1", "status": "sent"}
+    assert [write(page).status_code for _ in range(6)] == [200] * 5 + [429]
+    codes = [write(page, ip=f"4.4.4.{i}").status_code for i in range(chatty.MESSAGES_PER_DAY)]
+    assert codes[-1] == 503
+    assert send.await_count == chatty.MESSAGES_PER_DAY
