@@ -104,12 +104,32 @@ footer{background:var(--k);color:#c9cbd1;font-size:15px;padding:28px max(5vw,16p
 /* portada */
 #top .hero{grid-template-columns:minmax(0,9fr) minmax(0,11fr);align-items:start}#top h1{font-size:clamp(36px,4.1vw,58px)}
 .kick{font-weight:800;font-size:15px;margin-bottom:14px}
-.stg{position:relative;height:590px}.stg .win{position:absolute;inset:0 0 auto;transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.stg .phone{position:absolute;right:0;bottom:0;zoom:.75;height:530px;opacity:0;transform:translateX(60px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.stg .watch{position:absolute;left:18%;bottom:34px;width:158px;opacity:0;transform:translateY(40px);transition:opacity .5s .1s,transform .7s .1s cubic-bezier(.2,.8,.2,1)}
-.stg .watch::before{top:-15%;bottom:-15%}.stg.two .win{transform:scale(.68)}.stg.two .phone,.stg.three .watch{opacity:1;transform:none}.stg:not(.two) .phone,.stg:not(.three) .watch{visibility:hidden}
+
+
+
+
 .ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:16px}.ctl button,.line{border:2px solid currentColor;background:none;border-radius:22px;min-height:44px;padding:0 18px;font-weight:800;color:inherit}.ctl small{font-size:15px;font-weight:600}
 .lead2{font-size:19px;margin-top:18px;max-width:38em}
+/* portada: sin y con Chatty */
+.stg{display:grid;gap:26px}.act{position:relative}.act h3{display:flex;gap:12px;align-items:baseline;font-size:22px;font-weight:900;margin-bottom:10px}.act h3 em{font-style:normal;font-size:15px;font-weight:700;margin-left:auto;text-align:right}
+.doc{position:relative;background:#fff;border-radius:18px 18px 6px 18px;padding:18px 22px;height:196px;box-shadow:0 18px 34px -18px rgba(0,0,0,.45);transition:filter .5s,opacity .5s}.doc h4{margin:0 0 6px;font-size:19px;font-weight:900}.doc p{white-space:pre-wrap;font-size:16px;line-height:1.55;margin:0}
+.doc p::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:#17181b;animation:car 1s steps(2) infinite}@keyframes car{50%{opacity:0}}.end .b p::after{display:none}
+.done{position:absolute;right:16px;top:16px;display:flex;gap:6px;align-items:center;background:#0c6b4a;color:#fff;border-radius:14px 14px 4px 14px;padding:6px 12px;font-size:15px;opacity:0;transform:scale(.6);transition:.35s cubic-bezier(.2,1.6,.4,1)}.done svg{width:17px}.yes.end .done{opacity:1;transform:none}
+.act.no .doc{height:164px}.dim .doc{background:#d9d2bd}.dim .doc>*{opacity:.42}
+.hand{position:absolute;z-index:1;left:50%;bottom:-14px;width:min(290px,80%);margin-left:max(-145px,-40%);background:#2a2c32;color:#f4f4f5;border-radius:26px 26px 0 0;padding:18px 16px 26px;box-shadow:0 0 0 6px #17181b,0 24px 40px -10px rgba(0,0,0,.6);transform:translateY(30px) scale(.94);opacity:0;visibility:hidden;transition:.45s cubic-bezier(.2,.8,.2,1)}.hand.up{transform:none;opacity:1;visibility:visible}
+.hb{display:flex;gap:10px;align-items:center}.stg .pav{width:34px;height:34px;font-size:15px;border-radius:12px 12px 4px 12px}.hb b,.hb div span{display:block;line-height:1.25}.hb div span{font-size:14px;color:#c9cbd1}
+.hi{margin-top:14px;min-height:42px;background:#17181b;border-radius:16px;padding:9px 14px;font-size:16px}.hi.sent{background:#4a4d55}
+.lost{position:absolute;z-index:1;left:50%;bottom:34px;background:#17181b;color:#fff;font-weight:900;font-size:21px;padding:10px 20px;border-radius:20px 20px 20px 5px;opacity:0;transform:translateX(-50%) scale(.7);transition:.35s cubic-bezier(.2,1.6,.4,1)}.lost.on{opacity:1;transform:translateX(-50%)}
+.devs{display:grid;grid-template-columns:minmax(0,1.45fr) 168px minmax(0,1fr);gap:16px;align-items:end;margin-top:18px}
+.dv{position:relative;color:#f4f4f5;background:#17181b;font-size:15px;line-height:1.3;opacity:.28;transition:opacity .35s,transform .25s}.dv>*,.scr>*{opacity:0;transition:opacity .3s}.dv.in{opacity:1}.dv.in>*,.dv.in .scr>*{opacity:1}.dv q{quotes:none;display:block;background:#ffb800;color:#17181b;font-weight:800;border-radius:14px 14px 4px 14px;padding:8px 11px;transform:translateY(8px);transition:.35s}.dv q,.dv.in q,.dv.in .scr q{opacity:0}.dv.re q,.dv.re .scr q{opacity:1;transform:none}
+.dv .ok{display:none;color:#7fddb8;font-weight:800;gap:5px;align-items:center}.dv .ok svg{width:17px}.ok2 .ok{display:flex}.ok2 .keys,.ok2 .send{display:none}.tap{transform:scale(.96)}
+.how{min-height:34px;display:flex;align-items:center;margin-top:9px}.keys{display:flex;gap:6px}.keys,.send{visibility:hidden}.re .keys,.re .send{visibility:visible}kbd{font:800 15px Figtree,system-ui,sans-serif;min-width:34px;height:32px;display:grid;place-items:center;background:#f4f4f5;color:#17181b;border-radius:8px;box-shadow:0 3px 0 #8b8e97}.tap kbd{background:#ffb800;transform:translateY(3px);box-shadow:none}
+.send{background:#f4f4f5;color:#17181b;font-weight:800;border-radius:12px 12px 4px 12px;padding:6px 14px}.tap .send{background:#ffb800}
+.mac{border-radius:16px 16px 0 0;padding:14px 14px 8px;margin:0 10px 10px;max-width:none}.mac::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-10px;height:10px;background:#8b8e97;border-radius:0 0 12px 12px}.mac q{margin-top:10px}
+.wat{width:156px;height:156px;margin:20px 6px 20px;border-radius:50%;box-shadow:0 0 0 6px #3a3c43;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px;font-size:14px}.wat::before,.wat::after{content:"";position:absolute;z-index:-1;left:28%;right:28%;height:26px;background:#3a3c43}.wat::before{top:-25px;border-radius:10px 10px 0 0}.wat::after{bottom:-25px;border-radius:0 0 10px 10px}.wat{isolation:auto}.wat>b{color:#ffc933}.wat>span:not(.ok){color:#c9cbd1;line-height:1.2}.wat q{padding:6px 12px}
+.tel{border-radius:24px;padding:16px 13px 10px;box-shadow:0 0 0 4px #3a3c43}.tel>span{display:block;color:#c9cbd1;font-size:14px;margin:9px 0}.tel .pav{width:28px;height:28px}
+.act{isolation:isolate}
+@media(max-width:620px){.devs{grid-template-columns:168px minmax(0,1fr)}.mac{grid-column:1/-1;margin:0 10px 10px}.doc{padding:16px 18px}.doc p{font-size:15px}.act h3{font-size:20px}}
 /* entrenamiento */
 .talk{background:#17181b;color:#f4f4f5;border-radius:28px 28px 8px 28px;padding:22px;display:flex;flex-direction:column;gap:9px;min-height:440px}.talk>b{font-size:18px}.talk>small{font-size:15px;color:#b4b6bd;margin:-6px 0 8px}
 .talk .bad{text-decoration:line-through;opacity:.55}.talk .fix{display:grid;gap:8px;margin-top:auto;padding-top:14px}.talk .fix button{border:0;background:#2a2c32;color:#f4f4f5;border-radius:16px 16px 5px 16px;min-height:48px;padding:10px 16px;font-weight:700;text-align:left}.talk .fix button:hover{background:#3a3c43}
@@ -143,13 +163,10 @@ footer{background:var(--k);color:#c9cbd1;font-size:15px;padding:28px max(5vw,16p
 #end .two{align-items:start}
 details .cmp{margin:0 0 26px}
 @media(max-width:980px){#top .hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.stg{height:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.stg .win{position:static;flex:1 0 100%}.stg.two .win{transform:none}.stg .phone,.stg .watch{position:relative;inset:auto}.stg .phone{order:1;zoom:.52;margin:44px 0 24px 4px;height:520px}.stg .watch{order:2;box-sizing:border-box;width:150px;margin:20px 6px 0 0}
+@media(max-width:620px){
 .cr{grid-template-columns:36px minmax(0,1fr);padding:11px}.cr .pav{width:36px;height:36px}.cr .rep{grid-column:1/-1}.al{grid-template-columns:64px minmax(0,1fr)}.al .li b{display:none}.seg button{padding:6px 14px}}
 
-@media(max-width:380px){.stg .phone{zoom:.46;margin-left:2px}.stg .watch{zoom:.78;margin-right:16px}}
-@media(max-width:340px){.stg .watch{margin-bottom:34px}}
 
-@media(min-width:621px) and (max-width:1399px){.stg .phone{zoom:.6;height:560px}.stg.two .win{transform:scale(.64)}.stg .watch{left:10%}}
 
 /* vídeo */
 #film{background:var(--k);color:#fff}#film .note{color:#c9cbd1;margin-top:16px}.film{position:relative;margin-top:clamp(24px,3vw,44px);max-width:max(560px,min(1080px,calc((100svh - 230px)*1.7778)))}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#fff1c9}
@@ -169,8 +186,8 @@ details .cmp{margin:0 0 26px}
 <p class="note" role="status" data-en="In testing: you can’t download it yet. We’ll write once, when it’s ready.">En pruebas: todavía no se puede descargar. Te escribiremos una vez, cuando esté lista.</p><div class="after"></div>
 <p class="note" style="font-weight:700;margin-top:18px"><a href="#plans" data-en="10 free AI replies a day">10 respuestas de IA al día gratis</a> <span data-en="on your Mac. That’s the plan for launch.">en tu Mac. Es el plan previsto para cuando salga.</span></p>
 </div>
-<div><div class="stg" id="stage"><div class="win" id="d-mac"></div><div class="watch" id="d-watch"></div><div class="phone" id="d-phone"></div></div>
-<div class="ctl"><button type="button" id="again" data-en="Replay">Repetir</button><button type="button" id="other" data-en="Try another message">Probar con otro mensaje</button><small data-en="People and messages are made up.">Personas y mensajes inventados.</small></div></div>
+<div><div class="stg" id="stage" role="img" aria-label="Sin Chatty, contestar un mensaje deja tu trabajo a medias. Con Chatty, contestas tres con un toque y sigues escribiendo."></div>
+<div class="ctl"><button type="button" id="again" data-en="Replay">Repetir</button><small data-en="An illustration, with made-up people.">Una ilustración, con personas inventadas.</small></div></div>
 </div></div></header>
 
 <section id="film" class="band"><div class="in"><h2 data-en="Mom knows when it isn’t you">Mamá sabe cuándo no eres tú</h2><div class="film"><video id="mov" preload="none" playsinline width="1920" height="1080" poster="/chatty/who-is-this.jpg" src="/chatty/who-is-this-sound.mp4"></video><button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg><span data-en="Watch the video">Ver el vídeo</span></button></div><p class="note" data-en="33 seconds, with sound. People and messages are made up.">33 segundos, en inglés y con sonido. Personas y mensajes inventados.</p></div></section>
@@ -233,24 +250,27 @@ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],h=s
 let lang=/^es/i.test(navigator.language)?'es':'en';const L=(es,en)=>lang==='es'?es:en,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('[data-en]').forEach(e=>e.dataset.es=e.textContent);
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',DOTS='<div class="dots"><i></i><i></i><i></i></div>',C=['#ffb800','#8fb8ff','#7fddb8','#ffa590'];
-const n3=n=>n===0?L('Estás al día','You’re all caught up'):n===1?L('1 persona te espera','1 person is waiting'):L(`${n} personas te esperan`,`${n} people are waiting`);
 
-/* Portada: el mismo mensaje, tres personas, nueve segundos */
-const who=()=>[['Ana',L('tu hermana','your sister')],['Luis',L('tu amigo','your friend')],['Marta',L('del trabajo','from work')]];
-const sets=[()=>[L('¡Gracias por buscarme!','Thanks for picking me up!'),L('de nada hermanita 😘','anytime sis 😘'),L('jajaja me debes un café bro','lol you owe me a coffee bro'),L('Con gusto, Marta. Que tengas buena tarde.','My pleasure, Marta. Have a good afternoon.')],
-()=>[L('¡Feliz cumpleaños!','Happy birthday!'),L('gracias hermanita!! te quiero 😘','thank you sis!! love you 😘'),L('gracias bro!! te toca traer la torta jaja','thanks bro!! you’re bringing the cake lol'),L('Muchas gracias, Marta. Qué detalle.','Thank you so much, Marta. That’s very kind.')],
-()=>[L('Ya llegué a la casa','I made it home'),L('qué bueno hermanita, descansa 😘','yay, get some rest sis 😘'),L('dale bro, hablamos mañana','cool bro, talk tomorrow'),L('Perfecto, Marta. Que descanse.','Glad to hear it, Marta. Have a good night.')]];
-let set=0,step=0,sent=[],from='',timers=[];
-const hero=()=>{const [q,...r]=sets[set](),left=3-sent.length,opt=[L('ya voy saliendo','on my way'),L('como en una hora','in about an hour'),L('te aviso','I’ll let you know')],q2=L('¿a qué hora llegas?','what time will you get here?');
- $('#stage').className='stg'+(step>6?' two':'')+(step>7?' three':'');
- $('#d-mac').replaceChildren(h(`<div class="bar">${DOTS}${L('Ponte al día','Catch up')}<em>${n3(left)}</em></div><div class="cu">${who().map(([n,w],i)=>`<div class="cr${step<i+2?' wait':''}${step===6&&!i&&!sent.includes(0)?' press':''}"><span class="pav" style="background:${C[i]}">${n[0]}</span><b>${n}<span>${w}</span></b><q>${q}</q><div class="rep">${sent.includes(i)?`<span class="ok">${OK}${L('Enviada desde tu teléfono','Sent from your phone')}</span>`:`<span class="r">${r[i]}</span><button type="button" data-s="${i}">${L('Enviar','Send')}</button>`}</div></div>`).join('')}</div><div class="same${step>4?' on':''}">${L('Mismo mensaje. Tres respuestas distintas.','Same message. Three different replies.')}</div>`));
- const O=k=>opt.map((x,i)=>`<button type="button" class="${k}${i?'':' on'}" data-o="${x}">${x}</button>`).join('');
- $('#d-phone').replaceChildren(h(`<span class="time">9:41</span><h4>${L('Tu respuesta','Your reply')}</h4><div class="who"><span class="pav" style="background:${C[3]}">P</span><div><b>Pablo</b><span>${L('Acaba de escribirte','Just texted you')}</span></div></div><div class="pb">${q2}</div>${from?`<div class="pb me">${from}</div><div class="pbtns"><p class="wait">${L('Enviada a Pablo','Sent to Pablo')}</p></div>`:`<div class="pbtns"><p class="wait">${L('Esto solo lo sabes tú: elige','Only you know this one: pick')}</p>${O('po')}</div>`}`));
- $('#d-watch').replaceChildren(h(from?`<div class="w-mid"><i>${OK}</i><span>${L('Enviada a','Sent to')}</span><b>Pablo</b></div>`:`<div class="w-n">Pablo</div><div class="w-c long"><small>${q2}</small>${O('opt')}</div>`))};
-const jump=n=>{timers.forEach(clearTimeout);timers=[];step=n;hero()};
-const play=()=>{sent=[];from='';if(still)return jump(8);jump(1);[[1500,2],[2500,3],[3500,4],[4500,5],[6000,6],[6350,6.5],[7300,7],[8200,8]].forEach(([ms,s])=>timers.push(setTimeout(()=>{if(s===6.5)sent=[0];step=s;hero()},ms)))};
-$('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-o]');if(!b)return;if(b.dataset.s)sent=[...new Set([...sent,+b.dataset.s])];else from=b.dataset.o;jump(8)});
-$('#again').addEventListener('click',play);$('#other').addEventListener('click',()=>{set=(set+1)%sets.length;play()});
+/* Portada: la misma mañana dos veces. Todo sale de un solo reloj: scene(t) */
+const DOC=()=>[L('Las ventas subieron en noviembre.','Sales went up in November.'),L('Tres clientes renovaron.','Three clients renewed.'),L('En enero abrimos el segundo local.','We open the second store in January.'),L('Falta contratar a dos personas.','We still need to hire two people.'),L('Lo vemos el lunes.','Let’s go over it on Monday.')];
+const MSG=()=>[['Ana',L('gracias por buscarme!!','thanks for picking me up!!'),L('de nada hermanita 😘','anytime sis 😘')],['Luis',L('feliz cumple bro!!','happy bday bro!!'),L('gracias bro!! 🎉','thanks bro!! 🎉')],['Marta',L('Ya le envié el informe.','I just sent you the report.'),L('Perfecto, Marta. Muchas gracias.','Great, Marta. Thank you so much.')]];
+const END=12.5,TAP=[3.6,6.1,8.6];let raf=0,parts;
+const build=()=>{const m=MSG(),d=(c,w)=>`<div class="doc ${c}"><h4>${L('Informe del mes','Monthly report')}</h4><p></p>${c==='b'?`<b class="done">${OK}${L('Terminado','Done')}</b>`:''}</div>`,av=i=>`<span class="pav" style="background:${C[i]}">${m[i][0][0]}</span>`,ok=`<span class="ok">${OK}${L('Enviada','Sent')}</span>`;
+ $('#stage').replaceChildren(h(`<div class="act no"><h3><span>${L('Sin Chatty','Without Chatty')}</span><em></em></h3>${d('a')}<div class="hand"><div class="hb">${av(0)}<div><b>Ana</b><span>${m[0][1]}</span></div></div><div class="hi"></div></div><div class="lost">${L('¿Por dónde iba?','Where was I?')}</div></div>
+<div class="act yes"><h3><span>${L('Con Chatty','With Chatty')}</span><em></em></h3>${d('b')}<div class="devs"><div class="dv mac"><div class="scr"><div class="hb">${av(0)}<div><b>Ana</b><span>${m[0][1]}</span></div></div><q>${m[0][2]}</q><div class="how"><span class="keys"><kbd>⌘</kbd><kbd>S</kbd></span>${ok}</div></div></div><div class="dv wat"><b>Luis</b><span>${m[1][1]}</span><q>${m[1][2]}</q>${ok}</div><div class="dv tel"><div class="hb">${av(2)}<b>Marta</b></div><span>${m[2][1]}</span><q>${m[2][2]}</q><div class="how"><span class="send">${L('Enviar','Send')}</span>${ok}</div></div></div></div>`));
+ parts={no:$('.act.no'),yes:$('.act.yes'),hand:$('.hand'),hi:$('.hi'),lost:$('.lost'),dv:$$('.dv'),e1:$('.no em'),e2:$('.yes em'),p1:$('.a p'),p2:$('.b p')}};
+const put=(e,s)=>{if(e.textContent!==s)e.textContent=s},on=(e,c,v)=>e.classList.toggle(c,v);
+const scene=t=>{const all=DOC().join('\n'),cps=all.length/11,cut=DOC()[0].length+13,m=MSG(),p=parts;
+ put(p.p1,all.slice(0,Math.min(cut,Math.round(t*cps*1.45))));put(p.p2,all.slice(0,Math.round(t*cps)));
+ on(p.no,'dim',t>2.6);on(p.hand,'up',t>2.6&&t<8.2);on(p.lost,'on',t>8.7);on(p.no,'end',t>END-1);
+ const r=m[0][2],bad=L('de nada hermsn','anytome'),k=t<3.6?'':t<5?bad.slice(0,Math.round((t-3.6)*11)):t<5.6?bad.slice(0,Math.max(L(12,4),bad.length-Math.round((t-5)*10))):[...r].slice(0,Math.round(L(12,4)+(t-5.6)*9)).join('');
+ put(p.hi,k||L('Escribe…','Type…'));on(p.hi,'sent',t>7.5);
+ p.dv.forEach((e,i)=>{on(e,'in',t>TAP[i]-1.9);on(e,'re',t>TAP[i]-1);on(e,'tap',t>TAP[i]-.15&&t<TAP[i]+.25);on(e,'ok2',t>TAP[i]+.1)});
+ on(p.yes,'end',t>11);
+ const n=TAP.filter(x=>t>x+.1).length;put(p.e1,t<1.7?'':t>7.5?L('1 contestado, 2 esperando','1 answered, 2 waiting'):L('Te escribe Ana','Ana is texting you'));put(p.e2,n?L(n+(n>1?' contestados':' contestado'),n+' answered'):t<1.7?'':L('Te escribe Ana','Ana is texting you'))};
+let shown=false;const hero=()=>{build();$('#stage').ariaLabel=L('Sin Chatty, contestar un mensaje deja tu trabajo a medias. Con Chatty, contestas tres con un toque y sigues escribiendo.','Without Chatty, answering one text leaves your work half done. With Chatty, you answer three with a tap each and keep writing.');if(!raf)scene(shown||still?END:0)};
+const play=()=>{cancelAnimationFrame(raf);raf=0;shown=true;if(still)return scene(END);let a=0;const f=n=>{a||=n;const t=(n-a)/1000;scene(t);raf=t<END?requestAnimationFrame(f):0};scene(0);raf=requestAnimationFrame(f)};
+$('#again').addEventListener('click',play);
 
 /* Entrenamiento: lo que corriges vale para lo parecido */
 let taught=-1;
@@ -296,6 +316,6 @@ const draw=()=>{document.documentElement.lang=lang;$$('[data-en]').forEach(e=>e.
  $$('.mail').forEach(i=>{i.placeholder=L('tu@correo.com','you@email.com');i.ariaLabel=L('Correo','Email')});$$('.after').forEach(a=>a.replaceChildren());$$('[data-shot]').forEach(i=>{i.dataset.altEs??=i.alt;i.alt=L(i.dataset.altEs,i.dataset.altEn);const u=`/chatty/${i.dataset.shot}-${lang}.webp`;if(i.getAttribute('src')!==u)i.src=u});hero();talk();auto();files()};
 $('#play').addEventListener('click',()=>{const v=$('#mov');$('#play').hidden=true;v.controls=true;v.focus();v.play().catch(()=>{})});
 $('#lang').addEventListener('click',()=>{lang=L('en','es');draw()});
-draw();play();
+draw();if(still)scene(END);else{scene(0);const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();play()}},{threshold:.35});io.observe($('#stage'))}
 }
 </script></body></html>
